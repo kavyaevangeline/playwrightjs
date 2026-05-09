@@ -1,0 +1,1904 @@
+<html><head>
+	<title> Administrator - Calendar - vtiger CRM 5 - Commercial Open Source CRM</title>
+	<link rel="SHORTCUT ICON" href="themes/images/vtigercrm_icon.ico">
+	<style type="text/css">@import url("themes/softed/style.css?v=5.4.0");</style>
+	<link rel="stylesheet" type="text/css" media="all" href="jscalendar/calendar-win2k-cold-1.css">
+	<!-- ActivityReminder customization for callback -->
+
+	<style type="text/css">div.fixedLay1 { position:fixed; }</style>
+	<!--[if lte IE 6]>
+	<style type="text/css">div.fixedLay { position:absolute; }</style>
+	<![endif]-->
+	<style type="text/css">div.drop_mnu_user { position:fixed; }</style>
+	<!--[if lte IE 6]>
+	<style type="text/css">div.drop_mnu_user { position:absolute; }</style>
+	<![endif]-->
+
+	<!-- End -->
+</head>
+	<body leftmargin="0" topmargin="0" marginheight="0" marginwidth="0" class="small">
+	<a name="top"></a>
+	<!-- header -->
+	<!-- header-vtiger crm name & RSS -->
+	<script language="JavaScript" type="text/javascript" src="include/js/json.js"></script>
+	<script language="JavaScript" type="text/javascript" src="include/js/general.js?v=5.4.0"></script>
+	<!-- vtlib customization: Javascript hook -->
+	<script language="JavaScript" type="text/javascript" src="include/js/vtlib.js?v=5.4.0"></script>
+	<!-- END -->
+	<script language="JavaScript" type="text/javascript" id="_current_language_" src="include/js/en_us.lang.js?"></script>
+	<script language="JavaScript" type="text/javascript" src="include/js/QuickCreate.js"></script>
+	<script language="javascript" type="text/javascript" src="include/scriptaculous/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="include/js/menu.js?v=5.4.0"></script>
+	<script language="JavaScript" type="text/javascript" src="include/calculator/calc.js"></script>
+	<script language="JavaScript" type="text/javascript" src="modules/Calendar/script.js"></script>
+	<script language="javascript" type="text/javascript" src="include/scriptaculous/dom-drag.js"></script>
+	<script language="JavaScript" type="text/javascript" src="include/js/notificationPopup.js"></script>
+	<script type="text/javascript" src="jscalendar/calendar.js"></script>
+	<script type="text/javascript" src="jscalendar/calendar-setup.js"></script>
+	<script type="text/javascript" src="jscalendar/lang/calendar-en.js"></script>
+	<script type="text/javascript" src="include/jquery/jquery-1.6.2.min.js"></script>
+   	<script type="text/javascript">
+		jQuery.noConflict();
+	</script>
+    <!-- asterisk Integration -->
+    <!-- END -->
+
+	<!-- Custom Header Script -->
+		<script type="text/javascript" src="modules/ModTracker/ModTrackerCommon.js"></script>
+		<script type="text/javascript" src="modules/ModComments/ModCommentsCommon.js"></script>
+		<script type="text/javascript" src="modules/SMSNotifier/SMSNotifierCommon.js"></script>
+		<script type="text/javascript" src="modules/Tooltip/TooltipHeaderScript.js"></script>
+		<!-- END -->
+
+	    <img src="themes/softed/images/layerPopupBg.gif" style="display: none;">
+    
+<table border="0" cellspacing="0" cellpadding="0" width="100%" class="small">
+	<tbody><tr>
+		<td valign="top" align="left"><img src="test/logo/vtiger-crm-logo.gif" alt="vtiger-crm-logo.gif" title="vtiger-crm-logo.gif" border="0" style="width: 15em;height: 4.2em;"></td>
+		<td align="center" valign="bottom">
+			<div align="center" width="50%" border="3" style="padding:5px;">
+				<table border="0" cellspacing="0" cellpadding="0" id="search" align="center">
+			   		<tbody><tr>
+					<form name="UnifiedSearch" method="post" action="index.php" style="margin:0px" onsubmit="VtigerJS_DialogBox.block();"></form>
+						<td style="background-color:#ffffef;border:1px;border-color:black;vertical-align:middle;" nowrap="">
+							<input type="hidden" name="action" value="UnifiedSearch" style="margin:0px">
+							<input type="hidden" name="module" value="Home" style="margin:0px">
+							<input type="hidden" name="parenttab" value="My Home Page" style="margin:0px">
+							<input type="hidden" name="search_onlyin" value="--USESELECTED--" style="margin:0px">
+							<input type="text" name="query_string" value="Search..." class="searchBox" onfocus="this.value=''">
+						</td>
+                        <td align="right" style="background-color:#FFFFEF; vertical-align:middle;padding:5px;" onclick="UnifiedSearch_SelectModuleForm(this);">
+                                <a href="javascript:void(0);"><img src="themes/images/arrow_down_black.png" align="left" border="0"></a>
+                        </td>
+						<td style="background-color:#cccccc">
+							<input type="image" class="searchBtn" alt="Find" title="Find" width="70%;" height="70%" src="themes/images/searchicon.PNG" align="left" border="1" onsubmit="submit-form();">
+						</td>
+					
+		   			</tr>
+				</tbody></table>
+			</div>
+		</td>
+		<td class="small" nowrap="" align="right" style="padding-right:10px;">
+			<table border="0" cellspacing="0" cellpadding="0">
+			<tbody><tr>
+				<td valign="top" class="genHeaderSmall" style="padding-left:10px;padding-top:3px;">
+					<span class="userName"> Administrator</span>
+				</td>
+								<td class="small" onmouseover="fnDropDownUser(this,'ondemand_sub','~admin@gmail.com`');" onmouseout="fnHideDrop('ondemand_sub');" valign="bottom" nowrap="" style="padding-bottom: 1em;"><img src="themes/softed/images/user.PNG" border="0" style="padding: 0px;padding-left:5px"></td>
+																				<td onmouseout="fnHideDrop('usersettings');" onmouseover="fnDropDownUser(this,'usersettings');" valign="bottom" nowrap="" style="padding-bottom: 1em;" class="small"> <a> <img src="themes/softed/images/info.PNG" border="0" style="padding: 0px;padding-left:5px"></a></td>
+																																																																																																			<td valign="bottom" nowrap="" style="padding-bottom: 1em;" class="small" onmouseout="fnHideDrop('mainsettings');" onmouseover="fnDropDown(this,'mainsettings');"><img src="themes/softed/images/mainSettings.PNG" border="0" style="padding: 0px;padding-left:5px "></td>
+																		</tr>
+			</tbody></table>
+        </td>
+	</tr>
+</tbody></table>
+
+<div id="miniCal" style="width:300px; position:absolute; display:none; left:100px; top:100px; z-index:100000"></div>
+
+	<div id="CalExport" style="width:300px; position:absolute; display:none; left:500px; top:100px; z-index:100000" class="layerPopup">
+		<table border="0" cellspacing="0" cellpadding="5" width="100%" class="layerHeadingULine">
+		<tbody><tr>
+			<td class="genHeaderSmall" nowrap="" align="left" width="30%">Export </td>
+			<td align="right"><a href="javascript:ghide(&quot;CalExport&quot;);"><img src="themes/images/close.gif" align="right" border="0"></a></td>
+		</tr>
+		</tbody></table>
+		<table border="0" cellspacing="0" cellpadding="5" width="95%" align="center">
+		<tbody><tr>
+			<td class="small">
+				<table border="0" celspacing="0" cellpadding="5" width="100%" align="center" bgcolor="white">
+				<tbody><tr>
+					<td align="right" nowrap="" class="cellLabel small">
+						<input class="small" type="radio" name="exportCalendar" value="iCal" onclick="$('ics_filename').removeAttribute('disabled');" checked=""> iCal Format
+					</td>
+					<td align="left">
+						<input class="small" type="text" name="ics_filename" id="ics_filename" size="25" value="vtiger.calendar">
+					</td>
+				</tr>
+				</tbody></table>
+			</td>
+		</tr>
+		</tbody></table>
+		<table border="0" cellspacing="0" cellpadding="5" width="100%" class="layerPopupTransport">
+		<tbody><tr>
+			<td class="small" align="center">
+				<input type="button" onclick="return exportCalendar();" value="Export" class="crmbutton small edit" name="button">
+			</td>
+		</tr>
+		</tbody></table>
+	</div>
+	<div id="CalImport" style="width:300px; position:absolute; display:none; left:500px; top:100px; z-index:100000" class="layerPopup">
+				<form name="ical_import" id="ical_import" onsubmit="VtigerJS_DialogBox.block();" enctype="multipart/form-data" action="index.php" method="POST">
+		<input type="hidden" name="module" value="">
+		<input type="hidden" name="action" value="">
+		<table border="0" cellspacing="0" cellpadding="5" width="100%" class="layerHeadingULine">
+		<tbody><tr>
+			<td class="genHeaderSmall" nowrap="" align="left" width="30%" id="editfolder_info">Import</td>
+			<td align="right"><a href="javascript:ghide(&quot;CalImport&quot;);"><img src="themes/images/close.gif" align="absmiddle" border="0"></a></td>
+		</tr>
+		</tbody></table>
+		<table border="0" cellspacing="0" cellpadding="5" width="95%" align="center">
+		<tbody><tr>
+			<td class="small">
+				<table border="0" celspacing="0" cellpadding="5" width="100%" align="center" bgcolor="white">
+				<tbody><tr>
+					<td align="right" nowrap="" class="cellLabel small"><b>File Name </b></td>
+					<td align="left">
+						<input class="small" type="file" name="ics_file" id="ics_file">
+					</td>
+				</tr>
+				</tbody></table>
+			</td>
+		</tr>
+		</tbody></table>
+		<table border="0" cellspacing="0" cellpadding="5" width="100%" class="layerPopupTransport">
+		<tbody><tr>
+			<td class="small" align="center">
+				<input type="button" onclick="return importCalendar();" value="Import" class="crmbutton small edit" name="button">
+			</td>
+		</tr>
+		</tbody></table>
+	</form>
+	</div>
+
+<!-- header - master tabs -->
+<table border="0" cellspacing="0" cellpadding="0" width="100%" class="hdrTabBg">
+<tbody><tr>
+			<td style="width:50px" class="tabUnSelected" align="center"><a href="index.php?module=Home&amp;action=index&amp;parenttab=My Home Page"><img src="themes/softed/images/Home.PNG" style="width:16px;height:16px;" border="0"></a></td>
+		<td class="small" nowrap="">
+		<table border="0" cellspacing="0" cellpadding="0">
+		<tbody><tr>
+			<td class="tabSeperator"><img src="themes/images/spacer.gif" width="2px" height="28px" align="right"></td>
+				                					                    						                                                							<td class="tabSelected" align="center" nowrap=""><a href="index.php?module=Calendar&amp;action=index">Calendar</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Leads&amp;action=index">Leads</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Accounts&amp;action=index">Organizations</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Contacts&amp;action=index">Contacts</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Potentials&amp;action=index">Opportunities</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Products&amp;action=index">Products</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Documents&amp;action=index">Documents</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Emails&amp;action=index">Email</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=HelpDesk&amp;action=index">Trouble Tickets</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Dashboard&amp;action=index">Dashboard</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																																																					<td class="tabUnSelected" align="center" onmouseout="fnHide_Event('allMenu');" onmouseover="fnvshobjMore(this,'allMenu','');" nowrap=""><a href="javascript:;">More<img src="themes/softed/images/menuDnArrow.gif" border="0" style="padding-left:5px"></a></td>
+						<td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+													<td style="padding-left:10px" nowrap="">
+									<select class="small" id="qccombo" style="width:110px" onchange="QCreate(this);">
+						<option value="none">Quick Create...</option>
+													<option value="Accounts">New&nbsp;Organization</option>
+													<option value="Assets">New&nbsp;Asset</option>
+													<option value="Calendar">New&nbsp;To Do</option>
+													<option value="Campaigns">New&nbsp;Campaign</option>
+													<option value="ModComments">New&nbsp;Comment</option>
+													<option value="Contacts">New&nbsp;Contact</option>
+													<option value="Documents">New&nbsp;Document</option>
+													<option value="Events">New&nbsp;Event</option>
+													<option value="HelpDesk">New&nbsp;Ticket</option>
+													<option value="Leads">New&nbsp;Lead</option>
+													<option value="Potentials">New&nbsp;Opportunity</option>
+													<option value="PriceBooks">New&nbsp;PriceBook</option>
+													<option value="Products">New&nbsp;Product</option>
+													<option value="Project">New&nbsp;Project</option>
+													<option value="ProjectMilestone">New&nbsp;Project Milestone</option>
+													<option value="ProjectTask">New&nbsp;Project Task</option>
+													<option value="ServiceContracts">New&nbsp;Service Contract</option>
+													<option value="Services">New&nbsp;Service</option>
+													<option value="Vendors">New&nbsp;Vendor</option>
+											</select>
+								</td>
+			</tr>
+			</tbody></table>
+		</td>
+		<td align="right" style="padding-right:10px" nowrap="">
+		</td>
+	</tr>
+	</tbody></table>
+
+
+<div id="calculator_cont" style="position:absolute; z-index:10000"></div>
+	
+
+<div id="wclock" style="z-index: 10000001; left: 0px; top: 0px;" class="layerPopup">
+	<table class="mailClientBg" align="center" border="0" cellpadding="5" cellspacing="0" width="100%">
+	<tbody><tr style="cursor:move;">
+		<td style="text-align:left;" id="Handle"><b>World Clock</b></td>
+		<td align="right">
+			<a href="javascript:;">
+				<img src="themes/images/close.gif" border="0" onclick="fninvsh('wclock')" hspace="5" align="absmiddle">
+			</a>
+		</td>
+	</tr>
+	</tbody></table>
+	<table class="hdrNameBg" align="center" border="0" cellpadding="2" cellspacing="0" width="100%">
+	<tbody><tr>
+	<td nowrap="nowrap" colspan="2">
+	<div style="background-image: url(&quot;themes/images/clock_bg.gif&quot;); background-repeat: no-repeat; background-position: 4px 38px;" id="theClockLayer">
+<div id="theCities" class="citystyle" style="top: 7px; left: 5px;">
+<form action="" name="frmtimezone">
+<input name="PHPSESSID" value="162c0ab587f6c555aaaa30d681b61f7c" type="hidden">
+<select name="clockcity" size="1" class="importBox small" id="clockcity" style="width:125px;" onchange="lcl(this.selectedIndex,this.options[0].selected)">
+<option value="0" selected="selected">Local time</option>
+<option value="4.30">Afghanistan</option>
+<option value="1">Algeria</option>
+<option value="-3">Argentina</option>
+<option value="9.30">Australia - Adelaide</option>
+<option value="8">Australia - Perth</option>
+<option value="10">Australia - Sydney</option>
+<option value="1">Austria</option>
+<option value="3">Bahrain</option>
+<option value="6">Bangladesh</option>
+<option value="1">Belgium</option>
+<option value="-4">Bolivia</option>
+<option value="-5">Brazil - Andes</option>
+<option value="-3">Brazil - East</option>
+<option value="-4">Brazil - West</option>
+<option value="2">Bulgaria</option>
+<option value="6.30">Burma (Myanmar)</option>
+<option value="-5">Chile</option>
+<option value="-7">Canada - Calgary</option>
+<option value="-3.30">Canada - Newfoundland</option>
+<option value="-4">Canada - Nova Scotia</option>
+<option value="-5">Canada - Toronto</option>
+<option value="-8">Canada - Vancouver</option>
+<option value="-6">Canada - Winnipeg</option>
+<option value="8">China - Mainland</option>
+<option value="8">China - Taiwan</option>
+<option value="-5">Colombia</option>
+<option value="-5">Cuba</option>
+<option value="1">Denmark</option>
+<option value="-5">Ecuador</option>
+<option value="2">Egypt</option>
+<option value="12">Fiji</option>
+<option value="2">Finland</option>
+<option value="1">France</option>
+<option value="1">Germany</option>
+<option value="0">Ghana</option>
+<option value="2">Greece</option>
+<option value="-3">Greenland</option>
+<option value="1">Hungary</option>
+<option value="5.30">India</option>
+<option value="8">Indonesia - Bali, Borneo</option>
+<option value="9">Indonesia - Irian Jaya</option>
+<option value="7">Indonesia - Sumatra, Java</option>
+<option value="3.30">Iran</option>
+<option value="3">Iraq</option>
+<option value="2">Israel</option>
+<option value="1">Italy</option>
+<option value="-5">Jamaica</option>
+<option value="9">Japan</option>
+<option value="3">Kenya</option>
+<option value="9">Korea (North &amp; South)</option>
+<option value="3">Kuwait</option>
+<option value="1">Libya</option>
+<option value="8">Malaysia</option>
+<option value="5">Maldives</option>
+<option value="1">Mali</option>
+<option value="4">Mauritius</option>
+<option value="-6">Mexico</option>
+<option value="0">Morocco</option>
+<option value="5.45">Nepal</option>
+<option value="1">Netherlands</option>
+<option value="12">New Zealand</option>
+<option value="1">Nigeria</option>
+<option value="1">Norway</option>
+<option value="4">Oman</option>
+<option value="5">Pakistan</option>
+<option value="-5">Peru</option>
+<option value="8">Philippines</option>
+<option value="1">Poland</option>
+<option value="1">Portugal</option>
+<option value="3">Qatar</option>
+<option value="2">Romania</option>
+<option value="11">Russia - Kamchatka</option>
+<option value="3">Russia - Moscow</option>
+<option value="9">Russia - Vladivostok</option>
+<option value="4">Seychelles</option>
+<option value="3">Saudi Arabia</option>
+<option value="8">Singapore</option>
+<option value="2">South Africa</option>
+<option value="1">Spain</option>
+<option value="3">Syria</option>
+<option value="5.30">Sri Lanka</option>
+<option value="1">Sweden</option>
+<option value="1">Switzerland</option>
+<option value="7">Thailand</option>
+<option value="12">Tonga</option>
+<option value="2">Turkey</option>
+<option value="3">Ukraine</option>
+<option value="5">Uzbekistan</option>
+<option value="7">Vietnam</option>
+<option value="4">UAE</option>
+<option value="0">UK</option>
+<option value="-9">USA - Alaska</option>
+<option value="-9">USA - Arizona</option>
+<option value="-6">USA - Central</option>
+<option value="-5">USA - Eastern</option>
+<option value="-10">USA - Hawaii</option>
+<option value="-5">USA - Indiana East</option>
+<option value="-7">USA - Mountain</option>
+<option value="-8">USA - Pacific</option>
+<option value="3">Yemen</option>
+<option value="1">Yugoslavia</option>
+<option value="2">Zambia</option>
+<option value="2">Zimbabwe</option>
+</select>
+</form>
+</div>
+<script type="text/javascript">
+        var theme = "softed";
+</script>
+<script type="text/javascript" src="include/js/clock.js"></script><div id="theDate" class="datestyle" style="color: rgb(0, 0, 0); top: 142px; left: 0px;">May 5, 2026 5:58 PM</div><div id="amOrPm" class="ampmstyle" style="color: rgb(153, 153, 153); top: 87px; left: 52px;">PM</div><div id="theFace0" class="facestyle" style="color: rgb(0, 0, 0); top: 81px; left: 96px;">3</div><div id="theFace1" class="facestyle" style="color: rgb(0, 0, 0); top: 102px; left: 90.3731px;">4</div><div id="theFace2" class="facestyle" style="color: rgb(0, 0, 0); top: 117.373px; left: 75px;">5</div><div id="theFace3" class="facestyle" style="color: rgb(0, 0, 0); top: 123px; left: 54px;">6</div><div id="theFace4" class="facestyle" style="color: rgb(0, 0, 0); top: 117.373px; left: 33px;">7</div><div id="theFace5" class="facestyle" style="color: rgb(0, 0, 0); top: 102px; left: 17.6269px;">8</div><div id="theFace6" class="facestyle" style="color: rgb(0, 0, 0); top: 81px; left: 12px;">9</div><div id="theFace7" class="facestyle" style="color: rgb(0, 0, 0); top: 60px; left: 17.6269px;">10</div><div id="theFace8" class="facestyle" style="color: rgb(0, 0, 0); top: 44.6269px; left: 33px;">11</div><div id="theFace9" class="facestyle" style="color: rgb(0, 0, 0); top: 39px; left: 54px;">12</div><div id="theFace10" class="facestyle" style="color: rgb(0, 0, 0); top: 44.6269px; left: 75px;">1</div><div id="theFace11" class="facestyle" style="color: rgb(0, 0, 0); top: 60px; left: 90.3731px;">2</div><div id="H0" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 87px; left: 60px;"></div><div id="H1" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 93.9989px; left: 60.1222px;"></div><div id="H2" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 100.998px; left: 60.2443px;"></div><div id="H3" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 107.997px; left: 60.3665px;"></div><div id="M0" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 87px; left: 60px;"></div><div id="M1" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 80.153px; left: 58.5446px;"></div><div id="M2" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 73.3059px; left: 57.0892px;"></div><div id="M3" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 66.4589px; left: 55.6339px;"></div><div id="M4" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 59.6119px; left: 54.1785px;"></div><div id="S0" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 87px; left: 60px;"></div><div id="S1" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 92.202px; left: 64.6839px;"></div><div id="S2" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 97.404px; left: 69.3678px;"></div><div id="S3" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 102.606px; left: 74.0517px;"></div><div id="S4" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 107.808px; left: 78.7357px;"></div><div id="S5" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 113.01px; left: 83.4196px;"></div>
+
+<div id="theFace0" class="facestyle" style="color: rgb(0, 0, 0); top: 81px; left: 96px;">3</div>
+<div id="theFace1" class="facestyle" style="color: rgb(0, 0, 0); top: 102px; left: 90.3731px;">4</div>
+<div id="theFace2" class="facestyle" style="color: rgb(0, 0, 0); top: 117.373px; left: 75px;">5</div>
+<div id="theFace3" class="facestyle" style="color: rgb(0, 0, 0); top: 123px; left: 54px;">6</div>
+<div id="theFace4" class="facestyle" style="color: rgb(0, 0, 0); top: 117.373px; left: 33px;">7</div>
+<div id="theFace5" class="facestyle" style="color: rgb(0, 0, 0); top: 102px; left: 17.6269px;">8</div>
+<div id="theFace6" class="facestyle" style="color: rgb(0, 0, 0); top: 81px; left: 12px;">9</div>
+<div id="theFace7" class="facestyle" style="color: rgb(0, 0, 0); top: 60px; left: 17.6269px;">10</div>
+<div id="theFace8" class="facestyle" style="color: rgb(0, 0, 0); top: 44.6269px; left: 33px;">11</div>
+<div id="theFace9" class="facestyle" style="color: rgb(0, 0, 0); top: 39px; left: 54px;">12</div>
+<div id="theFace10" class="facestyle" style="color: rgb(0, 0, 0); top: 44.6269px; left: 75px;">1</div>
+<div id="theFace11" class="facestyle" style="color: rgb(0, 0, 0); top: 60px; left: 90.3731px;">2</div>
+</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<script>
+	var theHandle = document.getElementById("Handle");
+	var theRoot   = document.getElementById("wclock");
+	Drag.init(theHandle, theRoot);
+</script>
+
+
+<div id="qcform" style="position:absolute;width:700px;top:80px;left:450px;z-index:90000;"></div>
+
+<!-- Unified Search module selection feature -->
+<div id="UnifiedSearch_moduleformwrapper" style="position:absolute;width:417px;z-index:100002;display:none;"></div>
+<script type="text/javascript">
+
+function UnifiedSearch_SelectModuleForm(obj) {
+	if($('UnifiedSearch_moduleform')) {
+		// If we have loaded the form already.
+		UnifiedSearch_SelectModuleFormCallback(obj);
+	} else {
+		$('status').show();
+		new Ajax.Request(
+		'index.php',
+		{queue: {position: 'end', scope: 'command'},
+			method: 'post',
+			postBody: 'module=Home&action=HomeAjax&file=UnifiedSearchModules&ajax=true',
+			onComplete: function(response) {
+				$('status').hide();
+				$('UnifiedSearch_moduleformwrapper').innerHTML = response.responseText;
+				UnifiedSearch_SelectModuleFormCallback(obj);
+			}
+		});
+	}
+}
+function UnifiedSearch_SelectModuleFormCallback(obj) {
+	fnvshobjsearch(obj, 'UnifiedSearch_moduleformwrapper');
+}
+function UnifiedSearch_SelectModuleToggle(flag) {
+	Form.getElements($('UnifiedSearch_moduleform')).each(
+		function(element) {
+			if(element.type == 'checkbox') {
+				element.checked = flag;
+			}
+		}
+	);
+}
+function UnifiedSearch_SelectModuleCancel() {
+	$('UnifiedSearch_moduleformwrapper').hide();
+}
+function UnifiedSearch_SelectModuleSave() {
+	var UnifiedSearch_form = document.forms.UnifiedSearch;
+	UnifiedSearch_form.search_onlyin.value = Form.serialize($('UnifiedSearch_moduleform')).replace(/search_onlyin=/g, '').replace(/&/g,',');
+	UnifiedSearch_SelectModuleCancel();
+}
+
+
+</script>
+<!-- End -->
+
+<script>
+var gVTModule = 'Calendar';
+var gVTTheme  = 'softed';
+function fetch_clock()
+{
+	new Ajax.Request(
+		'index.php',
+		{queue: {position: 'end', scope: 'command'},
+			method: 'post',
+			postBody: 'module=Utilities&action=UtilitiesAjax&file=Clock',
+			onComplete: function(response)
+				    {
+					$("clock_cont").innerHTML=response.responseText;
+					execJS($('clock_cont'));
+				    }
+		}
+	);
+
+}
+
+function fetch_calc()
+{
+	new Ajax.Request(
+		'index.php',
+		{queue: {position: 'end', scope: 'command'},
+			method: 'post',
+			postBody: 'module=Utilities&action=UtilitiesAjax&file=Calculator',
+			onComplete: function(response)
+					{
+						$("calculator_cont").innerHTML=response.responseText;
+						execJS($('calculator_cont'));
+					}
+		}
+	);
+}
+</script>
+
+<script type="text/javascript">
+
+function QCreate(qcoptions){
+	var module = qcoptions.options[qcoptions.options.selectedIndex].value;
+	if(module != 'none'){
+		$("status").style.display="inline";
+		if(module == 'Events'){
+			module = 'Calendar';
+			var urlstr = '&activity_mode=Events';
+		}else if(module == 'Calendar'){
+			module = 'Calendar';
+			var urlstr = '&activity_mode=Task';
+		}else{
+			var urlstr = '';
+		}
+		new Ajax.Request(
+			'index.php',
+				{queue: {position: 'end', scope: 'command'},
+				method: 'post',
+				postBody: 'module='+module+'&action='+module+'Ajax&file=QuickCreate'+urlstr,
+				onComplete: function(response){
+					$("status").style.display="none";
+					$("qcform").style.display="inline";
+					$("qcform").innerHTML = response.responseText;
+					// Evaluate all the script tags in the response text.
+					var scriptTags = $("qcform").getElementsByTagName("script");
+					for(var i = 0; i< scriptTags.length; i++){
+						var scriptTag = scriptTags[i];
+						eval(scriptTag.innerHTML);
+					}
+                    eval($("qcform"));
+                    posLay(qcoptions, "qcform");
+				}
+			}
+		);
+	}else{
+		hide('qcform');
+	}
+}
+
+function getFormValidate(divValidate)
+{
+  var st = document.getElementById('qcvalidate');
+  eval(st.innerHTML);
+  for (var i=0; i<qcfieldname.length; i++) {
+		var curr_fieldname = qcfieldname[i];
+		if(window.document.QcEditView[curr_fieldname] != null)
+		{
+			var type=qcfielddatatype[i].split("~")
+			var input_type = window.document.QcEditView[curr_fieldname].type;
+			if (type[1]=="M") {
+					if (!qcemptyCheck(curr_fieldname,qcfieldlabel[i],input_type))
+						return false
+				}
+			switch (type[0]) {
+				case "O"  : break;
+				case "V"  : break;
+				case "C"  : break;
+				case "DT" :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if (type[1]=="M")
+							if (!qcemptyCheck(type[2],qcfieldlabel[i],getObj(type[2]).type))
+								return false
+						if(typeof(type[3])=="undefined") var currdatechk="OTH"
+						else var currdatechk=type[3]
+
+						if (!qcdateTimeValidate(curr_fieldname,type[2],qcfieldlabel[i],currdatechk))
+							return false
+						if (type[4]) {
+							if (!dateTimeComparison(curr_fieldname,type[2],qcfieldlabel[i],type[5],type[6],type[4]))
+								return false
+
+						}
+					}
+				break;
+				case "D"  :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if(typeof(type[2])=="undefined") var currdatechk="OTH"
+						else var currdatechk=type[2]
+
+							if (!qcdateValidate(curr_fieldname,qcfieldlabel[i],currdatechk))
+								return false
+									if (type[3]) {
+										if (!qcdateComparison(curr_fieldname,qcfieldlabel[i],type[4],type[5],type[3]))
+											return false
+									}
+					}
+				break;
+				case "T"  :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if(typeof(type[2])=="undefined") var currtimechk="OTH"
+						else var currtimechk=type[2]
+
+							if (!timeValidate(curr_fieldname,qcfieldlabel[i],currtimechk))
+								return false
+									if (type[3]) {
+										if (!timeComparison(curr_fieldname,qcfieldlabel[i],type[4],type[5],type[3]))
+											return false
+									}
+					}
+				break;
+				case "I"  :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if (window.document.QcEditView[curr_fieldname].value.length!=0)
+						{
+							if (!qcintValidate(curr_fieldname,qcfieldlabel[i]))
+								return false
+							if (type[2]) {
+								if (!qcnumConstComp(curr_fieldname,qcfieldlabel[i],type[2],type[3]))
+									return false
+							}
+						}
+					}
+				break;
+				case "N"  :
+					case "NN" :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if (window.document.QcEditView[curr_fieldname].value.length!=0)
+						{
+							if (typeof(type[2])=="undefined") var numformat="any"
+							else var numformat=type[2]
+
+								if (type[0]=="NN") {
+
+									if (!numValidate(curr_fieldname,qcfieldlabel[i],numformat,true))
+										return false
+								} else {
+									if (!numValidate(curr_fieldname,qcfieldlabel[i],numformat))
+										return false
+								}
+							if (type[3]) {
+								if (!numConstComp(curr_fieldname,qcfieldlabel[i],type[3],type[4]))
+									return false
+							}
+						}
+					}
+				break;
+				case "E"  :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if (window.document.QcEditView[curr_fieldname].value.length!=0)
+						{
+							var etype = "EMAIL"
+								if (!qcpatternValidate(curr_fieldname,qcfieldlabel[i],etype))
+									return false
+						}
+					}
+				break;
+			}
+		}
+	}
+       //added to check Start Date & Time,if Activity Status is Planned.//start
+        for (var j=0; j<qcfieldname.length; j++)
+		{
+			curr_fieldname = qcfieldname[j];
+			if(window.document.QcEditView[curr_fieldname] != null)
+			{
+				if(qcfieldname[j] == "date_start")
+				{
+					var datelabel = qcfieldlabel[j]
+						var datefield = qcfieldname[j]
+						var startdatevalue = window.document.QcEditView[datefield].value.replace(/^\s+/g, '').replace(/\s+$/g, '')
+				}
+				if(qcfieldname[j] == "time_start")
+				{
+					var timelabel = qcfieldlabel[j]
+						var timefield = qcfieldname[j]
+						var timeval=window.document.QcEditView[timefield].value.replace(/^\s+/g, '').replace(/\s+$/g, '')
+				}
+				if(qcfieldname[j] == "eventstatus" || qcfieldname[j] == "taskstatus")
+				{
+					var statusvalue = window.document.QcEditView[curr_fieldname].options[window.document.QcEditView[curr_fieldname].selectedIndex].value.replace(/^\s+/g, '').replace(/\s+$/g, '')
+					var statuslabel = qcfieldlabel[j++]
+				}
+			}
+		}
+	if(statusvalue == "Planned")
+        {
+               var dateelements=splitDateVal(startdatevalue)
+	       var hourval=parseInt(timeval.substring(0,timeval.indexOf(":")))
+               var minval=parseInt(timeval.substring(timeval.indexOf(":")+1,timeval.length))
+               var dd=dateelements[0]
+               var mm=dateelements[1]
+               var yyyy=dateelements[2]
+
+               var chkdate=new Date()
+               chkdate.setYear(yyyy)
+               chkdate.setMonth(mm-1)
+               chkdate.setDate(dd)
+	       chkdate.setMinutes(minval)
+               chkdate.setHours(hourval)
+		if(!comparestartdate(chkdate)) return false;
+
+
+	 }//end
+	return true;
+}
+</script>
+
+
+<div id="allMenu" onmouseout="fnHide_Event('allMenu');" onmouseover="fnvshNrm('allMenu');" style="z-index: 2147483647;visibility:hidden;display:block;overflow-x:auto;">
+	<table border="0" cellpadding="0" cellspacing="0" class="allMnuTable" padding="0" style="width:20px;">
+	<tbody><tr>
+                                            	                                                                        <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Tools</a></th></tr>
+                                    			        			<tr><td><a id="more" name="SMSNotifier" href="index.php?module=SMSNotifier&amp;action=index" class="drop_downnew">SMSNotifier</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Our Sites" href="index.php?module=Portal&amp;action=index" class="drop_downnew">Our Sites</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Integration" href="index.php?module=Integration&amp;action=index" class="drop_downnew">Integration</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Mail Manager" href="index.php?module=MailManager&amp;action=index" class="drop_downnew">Mail Manager</a></td></tr>
+                                    			        			<tr><td><a id="more" name="PBX Manager" href="index.php?module=PBXManager&amp;action=index" class="drop_downnew">PBX Manager</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Comments" href="index.php?module=ModComments&amp;action=index" class="drop_downnew">Comments</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Recycle Bin" href="index.php?module=RecycleBin&amp;action=index" class="drop_downnew">Recycle Bin</a></td></tr>
+                                    			        			<tr><td><a id="more" name="RSS" href="index.php?module=Rss&amp;action=index" class="drop_downnew">RSS</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Analytics</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Reports" href="index.php?module=Reports&amp;action=index" class="drop_downnew">Reports</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Marketing</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Campaigns" href="index.php?module=Campaigns&amp;action=index" class="drop_downnew">Campaigns</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Support</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Service Contracts" href="index.php?module=ServiceContracts&amp;action=index" class="drop_downnew">Service Contracts</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Project Milestones" href="index.php?module=ProjectMilestone&amp;action=index" class="drop_downnew">Project Milestones</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Project Tasks" href="index.php?module=ProjectTask&amp;action=index" class="drop_downnew">Project Tasks</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Projects" href="index.php?module=Project&amp;action=index" class="drop_downnew">Projects</a></td></tr>
+                                    			        			<tr><td><a id="more" name="FAQ" href="index.php?module=Faq&amp;action=index" class="drop_downnew">FAQ</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Inventory</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Services" href="index.php?module=Services&amp;action=index" class="drop_downnew">Services</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Assets" href="index.php?module=Assets&amp;action=index" class="drop_downnew">Assets</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Purchase Order" href="index.php?module=PurchaseOrder&amp;action=index" class="drop_downnew">Purchase Order</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Price Books" href="index.php?module=PriceBooks&amp;action=index" class="drop_downnew">Price Books</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Vendors" href="index.php?module=Vendors&amp;action=index" class="drop_downnew">Vendors</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Sales</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Invoice" href="index.php?module=Invoice&amp;action=index" class="drop_downnew">Invoice</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Sales Order" href="index.php?module=SalesOrder&amp;action=index" class="drop_downnew">Sales Order</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Quotes" href="index.php?module=Quotes&amp;action=index" class="drop_downnew">Quotes</a></td></tr>
+                                                        </tbody></table></td>
+                                                   		</tr>
+        </tbody></table>
+</div>
+
+<div id="status" style="position:absolute;display:none;left:850px;top:95px;height:27px;white-space:nowrap;"><img src="themes/softed/images/status.gif"></div>
+<script>
+function openwin()
+{
+            window.open("index.php?module=Users&action=about_us","aboutwin","height=520,width=515,top=200,left=300")
+}
+
+</script>
+
+
+<div id="tracker" style="display: none; position: absolute; z-index: 100000001; left: 0px; top: 0px;" class="layerPopup">
+
+	<table border="0" cellpadding="5" cellspacing="0" width="200">
+	<tbody><tr style="cursor:move;">
+		<td colspan="2" class="mailClientBg small" id="Track_Handle"><strong>Last Viewed</strong></td>
+		<td align="right" style="padding:5px;" class="mailClientBg small">
+		<a href="javascript:;"><img src="themes/images/close.gif" border="0" onclick="fninvsh('tracker')" hspace="5" align="absmiddle"></a>
+		</td></tr>
+	</tbody></table>
+	<table border="0" cellpadding="5" cellspacing="0" width="200" class="hdrNameBg">
+		<tbody><tr>
+		<td class="trackerListBullet small" align="center" width="12">1</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=447&amp;parenttab=My Home Page">tekypyramid_372</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		<tr>
+		<td class="trackerListBullet small" align="center" width="12">2</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=446&amp;parenttab=My Home Page">tekypyramid_218</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		<tr>
+		<td class="trackerListBullet small" align="center" width="12">3</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=445&amp;parenttab=My Home Page">tekypyramid_544</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		<tr>
+		<td class="trackerListBullet small" align="center" width="12">4</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=444&amp;parenttab=My Home Page">tekypyramid_104</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		<tr>
+		<td class="trackerListBullet small" align="center" width="12">5</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=443&amp;parenttab=My Home Page">tekypyramid_1776336093030</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		</tbody></table>
+</div>
+
+<script>
+	var THandle = document.getElementById("Track_Handle");
+	var TRoot   = document.getElementById("tracker");
+	Drag.init(THandle, TRoot);
+</script>
+
+<!--for admin users-->
+<div class="drop_mnu_user" id="ondemand_sub" onmouseout="fnHideDrop('ondemand_sub')" onmouseover="fnShowDrop('ondemand_sub')">
+	<table border="0" cellpadding="0" cellspacing="0">
+		<tbody><tr><td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""> <a id="_my_preferences_" href="index.php?module=Users&amp;action=DetailView&amp;record=1&amp;modechk=prefview" class="drop_down_usersettings">My Preferences</a></td></tr>
+		<tr><td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""> <a href="index.php?module=Users&amp;action=Logout" class="drop_down_usersettings">Sign Out</a> </td></tr>
+	</tbody></table>
+</div>
+<div id="usersettings" class="drop_mnu_user" onmouseout="fnHideDrop('usersettings');" onmouseover="fnvshNrm('usersettings');" style="width:110px;left:1226px;">
+	<table border="0" width="100%" cellpadding="0" cellspacing="0">
+        <tbody><tr>
+			<td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""> <a href="http://wiki.vtiger.com/index.php/Main_Page" target="_blank" class="drop_down_usersettings">Help</a> </td>
+        </tr>
+        <tr>
+			<td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""> <a href="javascript:void(0);" onclick="vtiger_feedback();" class="drop_down_usersettings">Feedback</a></td>
+        </tr>
+	</tbody></table>
+</div>
+<div id="mainsettings" class="drop_mnu_user" onmouseout="fnHideDrop('mainsettings');" onmouseover="fnvshNrm('mainsettings');" style="width:110px;left:1226px;">
+	<table border="0" width="100%" cellpadding="0" cellspacing="0">
+        				        				        				        				        				        				        				        								<tbody><tr><td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""><a href="index.php?module=Settings&amp;action=index&amp;parenttab=" class="drop_down_usersettings">CRM Settings</a></td></tr>
+                                                </tbody></table>
+</div>
+<!-- vtiger Feedback -->
+<script type="text/javascript">
+
+function vtiger_feedback() {
+	window.open("http://vtiger.com/products/crm/feedback.php?uid=18dd0af61473f22f62f35cc87de4f362&version=5.4.0&email=admin@gmail.com","feedbackwin","height=300,width=515,top=200,left=300")
+}
+
+</script>
+<script type="text/javascript">
+
+function vtiger_news(obj) {
+	$('status').style.display = 'inline';
+	new Ajax.Request(
+		'index.php',
+		{queue: {position: 'end', scope: 'command'},
+			method: 'post',
+			postBody: 'module=Home&action=HomeAjax&file=HomeNews',
+			onComplete: function(response) {
+				$("vtigerNewsPopupLay").innerHTML=response.responseText;
+				fnvshobj(obj, 'vtigerNewsPopupLay');
+				$('status').style.display = 'none';
+			}
+		}
+	);
+
+}
+
+</script>
+<div class="lvtCol fixedLay1" id="vtigerNewsPopupLay" style="display: none; height: 250px; bottom: 2px; padding: 2px; z-index: 12; font-weight: normal;" align="left">
+</div>
+<!-- END -->
+
+<!-- ActivityReminder Customization for callback -->
+<div class="lvtCol fixedLay1" id="ActivityRemindercallback" style="border: 0; right: 0px; bottom: 2px; display:none; padding: 2px; z-index: 10; font-weight: normal;" align="left">
+</div>
+<!-- End -->
+
+<!-- divs for asterisk integration -->
+<div class="lvtCol fixedLay1" id="notificationDiv" style="float: right;  padding-right: 5px; overflow: hidden; border-style: solid; right: 0px; border-color: rgb(141, 141, 141); bottom: 0px; display: none; padding: 2px; z-index: 10; font-weight: normal;" align="left">
+</div>
+
+<div id="OutgoingCall" style="display: none;position: absolute;z-index:200;" class="layerPopup">
+	<table border="0" cellpadding="5" cellspacing="0" width="100%">
+		<tbody><tr style="cursor:move;">
+			<td class="mailClientBg small" id="outgoing_handle">
+				<b>Outgoing Call</b>
+			</td>
+		</tr>
+	</tbody></table>
+	<table border="0" cellpadding="0" cellspacing="0" width="100%" class="hdrNameBg">
+		
+		<tbody><tr><td style="padding:10px;" colspan="2">
+			Pick up the extensions receiver to dial the number
+		</td></tr>
+	</tbody></table>
+</div>
+<!-- divs for asterisk integration :: end--><!-- startscrmprint -->       
+	<!-- Add Event DIV starts-->
+	<link rel="stylesheet" type="text/css" media="all" href="jscalendar/calendar-win2k-cold-1.css">
+	<script type="text/javascript" src="jscalendar/calendar.js"></script>
+	<script type="text/javascript" src="jscalendar/lang/calendar-en.js"></script>
+	<script type="text/javascript" src="jscalendar/calendar-setup.js"></script>
+	<script type="text/javascript" src="include/js/ListView.js"></script>
+	<div class="calAddEvent layerPopup" style="display: none; width: 550px; left: 200px; top: 0px;" id="addEvent" align="center">
+	<form name="EditView" onsubmit="if(check_form()) { VtigerJS_DialogBox.block(); } else { return false; }" method="POST" action="index.php">
+	<input type="hidden" name="return_action" value="index">
+	<input type="hidden" name="return_module" value="Calendar">
+	<input type="hidden" name="module" value="Calendar">
+	<input type="hidden" name="activity_mode" value="Events">
+	<input type="hidden" name="action" value="Save">
+	<input type="hidden" name="view" value="week">
+	<input type="hidden" name="hour" value="12">
+	<input type="hidden" name="day" value="5">
+	<input type="hidden" name="month" value="5">
+	<input type="hidden" name="year" value="2026">
+	<input type="hidden" name="record" value="">
+	<input type="hidden" name="mode" value="">
+	<input type="hidden" name="time_start" id="time_start">
+	<input type="hidden" name="time_end" id="time_end">
+	<input type="hidden" name="followup_due_date" id="followup_due_date">
+	<input type="hidden" name="followup_time_start" id="followup_time_start">
+	<input type="hidden" name="followup_time_end" id="followup_time_end">
+	<input type="hidden" name="duration_hours" value="0">                                                                      <input type="hidden" name="duration_minutes" value="0">
+	<input type="hidden" name="inviteesid" id="inviteesid" value="">
+	<input type="hidden" name="parenttab" value="My Home Page">
+	<input type="hidden" name="viewOption" value="">
+	<input type="hidden" name="subtab" value="">
+	<input type="hidden" name="maintab" value="Calendar">
+	<input type="hidden" name="dateformat" value="%Y-%m-%d">
+		<table border="0" cellspacing="0" cellpadding="5" width="100%" class="layerHeadingULine">
+		<tbody><tr style="cursor:move;">
+			<td class="layerPopupHeading" align="left" id="moveEvent">Add Event</td>
+				<td align="right"><a href="javascript:ghide('addEvent');"><img src="themes/images/close.gif" border="0" align="absmiddle"></a></td>
+		</tr>
+		</tbody></table>
+		
+		<table border="0" cellspacing="0" cellpadding="5" width="95%" align="center" bgcolor="#FFFFFF"> 
+			<tbody><tr>
+		<td class="small">
+			<table border="0" cellspacing="0" cellpadding="5" width="100%" align="center" bgcolor="white">
+			<tbody><tr>
+			<td nowrap="" width="20%" align="right"><b>Event Type</b></td>
+			<td width="80%" align="left">
+				<table>
+					<tbody><tr><td>
+							<select name="activitytype" id="activitytype" class="small"><option value="Call">Call</option><option value="Meeting">Meeting</option></select>					</td></tr>
+				</tbody></table>
+			</td>
+			</tr>
+			<tr>
+				<td nowrap="" align="right"><b><font color="red">*</font>Event Name</b></td>
+				<td align="left"><input name="subject" type="text" class="textbox" value="" style="width:50%">&nbsp;&nbsp;&nbsp; 
+				
+			<input name="visibility" value="Public" type="checkbox">Mark Public				
+			</td>
+			</tr>
+						<tr>
+				<td valign="top" align="right"><b>Description</b></td>
+				<td align="left"><textarea style="width:100%; height : 60px;" name="description"></textarea></td>
+			</tr>
+									<tr>
+				<td nowrap="" align="right"><b>Location</b></td>
+				<td align="left"><input name="location" type="text" class="textbox" value="" style="width:50%"></td>
+			</tr>
+		        			<tr>
+				<td colspan="2" width="80%" align="center">
+					<table border="0" cellspacing="0" cellpadding="3" width="80%">
+					<tbody><tr>
+												<td><b><font color="red">*</font>Status</b></td>
+																		<td><b>Assigned To</b></td>
+											</tr>
+					<tr>
+												<td valign="top"><select name="eventstatus" id="eventstatus" class="small" onchange="getSelectedStatus();"><option value="Planned">Planned</option><option value="Held">Held</option><option value="Not Held">Not Held</option></select></td>
+							
+						<td valign="top" rowspan="2">
+														<input type="radio" name="assigntype" checked="" value="U" onclick="toggleAssignType(this.value)">&nbsp;User<input type="radio" name="assigntype" value="T" onclick="toggleAssignType(this.value)">&nbsp;Group<span id="assign_user" style="display:block">
+				<select name="assigned_user_id" class="small"><option value="1" selected=""> Administrator</option></select>
+			</span><span id="assign_team" style="display:none">
+					<select name="assigned_group_id" class="small"><option value="3">Marketing Group</option><option value="4">Support Group</option><option value="2">Team Selling</option></select>
+				</span>							<br>
+															<input type="checkbox" name="sendnotification">&nbsp;Send Notification													</td>
+					</tr>
+										<tr>
+						<td valign="top"><b>Priority</b>
+							<br><select name="taskpriority" id="taskpriority" class="small"><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select>						</td>
+					</tr>
+				        					</tbody></table>
+				</td>
+			</tr>		
+			</tbody></table>
+			<hr noshade="" size="1">
+			<table id="date_table" border="0" cellspacing="0" cellpadding="5" width="100%" align="center" bgcolor="#FFFFFF">
+			<tbody><tr>
+			<td>
+				<table border="0" cellspacing="0" cellpadding="2" width="100%" align="center">
+				<tbody><tr>
+				<td width="50%" id="date_table_firsttd" valign="top" style="border-right:1px solid #dddddd">
+					<table border="0" cellspacing="0" cellpadding="2" width="100%" align="center">
+					<tbody><tr><td colspan="3" align="left"><b>Event starts at</b></td></tr>
+				        <tr><td colspan="3" align="left">
+						<select class="small" name="starthr" id="starthr" onchange="changeEndtime_StartTime(document.EditView.activitytype.value);"><option value="12">12</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option></select>&nbsp;<select name="startmin" id="startmin" class="small" onchange="changeEndtime_StartTime(document.EditView.activitytype.value);"><option value="00" selected="">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select>&nbsp;<select name="startfmt" id="startfmt" class="small" onchange="changeEndtime_StartTime(document.EditView.activitytype.value);"><option value="am">AM</option><option value="pm">PM</option></select>					</td></tr>
+                                        <tr><td align="left">
+												<input type="text" name="date_start" id="jscal_field_date_start" class="textbox" style="width:90px" onchange="dochange('jscal_field_date_start','jscal_field_due_date');" value="2026-05-05"></td><td width="100%" align="left"><img border="0" src="themes/softed/images/btnL3Calendar.gif" alt="Set Date" title="Set Date" id="jscal_trigger_date_start">
+						<script type="text/javascript">
+                					Calendar.setup ({
+								inputField : "jscal_field_date_start", ifFormat : "%Y-%m-%d", showsTime : false, button : "jscal_trigger_date_start", singleClick : true, step : 1
+									})
+     						        </script>
+					</td></tr>
+					</tbody></table>
+				</td>
+				<td width="50%" valign="top" id="date_table_secondtd">
+					<table border="0" cellspacing="0" cellpadding="2" width="100%" align="center">
+					<tbody><tr><td colspan="3" align="left"><b>Event ends on</b></td></tr>
+				        <tr><td colspan="3" align="left">
+                                                <select class="small" name="endhr" id="endhr"><option value="12">12</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option></select>&nbsp;<select name="endmin" id="endmin" class="small"><option value="00" selected="">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select>&nbsp;<select name="endfmt" id="endfmt" class="small"><option value="am">AM</option><option value="pm">PM</option></select>					</td></tr>
+				        <tr><td align="left">
+								<input type="text" name="due_date" id="jscal_field_due_date" class="textbox" style="width:90px" value="2026-05-06"></td><td width="100%" align="left"><img border="0" src="themes/softed/images/btnL3Calendar.gif" alt="Set Date" title="Set Date" id="jscal_trigger_due_date">
+					<script type="text/javascript">
+                                                        Calendar.setup ({
+                                                                inputField : "jscal_field_due_date", ifFormat : "%Y-%m-%d", showsTime : false, button : "jscal_trigger_due_date", singleClick : true, step : 1
+                                                                        })
+                                                        </script>
+					</td></tr>
+					</tbody></table>
+				</td>
+				<td width="34%" valign="top" style="display:none;border-left:1px solid #dddddd" id="date_table_thirdtd">
+					<table border="0" cellspacing="0" cellpadding="2" width="100%" align="center">
+					<tbody><tr><td colspan="3" align="left"><b><input type="checkbox" name="followup">Hold followup on</b></td></tr>
+					<tr><td colspan="3" align="left">
+					<select class="small" name="followup_starthr" id="followup_starthr"><option value="12">12</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option></select>&nbsp;<select name="followup_startmin" id="followup_startmin" class="small"><option value="00" selected="">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select>&nbsp;<select name="followup_startfmt" id="followup_startfmt" class="small"><option value="am">AM</option><option value="pm">PM</option></select>					</td></tr>
+					<tr><td align="left">
+						<input type="text" name="followup_date" id="jscal_field_followup_date" class="textbox" style="width:90px" value="2026-05-05"></td><td width="100%" align="left"><img border="0" src="themes/softed/images/btnL3Calendar.gif" alt="Set Date" title="Set Date" id="jscal_trigger_followup_date">
+						<script type="text/javascript">
+						Calendar.setup ({
+							inputField : "jscal_field_followup_date", ifFormat : "%Y-%m-%d", showsTime : false, button : "jscal_trigger_followup_date", singleClick : true, step : 1
+						})
+						</script>
+					</td></tr>
+					</tbody></table>
+				</td>
+				</tr>
+				</tbody></table></td>
+			</tr>
+			</tbody></table>
+			
+			<!-- Alarm, Repeat, Invite starts-->
+			<br>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%" align="center" bgcolor="#FFFFFF">
+			<tbody><tr>
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3" width="100%">
+				<tbody><tr>
+					<td class="dvtTabCache" style="width:10px" nowrap="">&nbsp;</td>
+					<td id="cellTabInvite" class="dvtSelectedCell" align="center" nowrap=""><a href="javascript:doNothing()" onclick="switchClass('cellTabInvite','on');switchClass('cellTabAlarm','off');switchClass('cellTabRepeat','off');switchClass('cellTabRelatedto','off');ghide('addEventAlarmUI');gshow('addEventInviteUI','',document.EditView.date_start.value,document.EditView.due_date.value,document.EditView.starthr.value,document.EditView.startmin.value,document.EditView.startfmt.value,document.EditView.endhr.value,document.EditView.endmin.value,document.EditView.endfmt.value);ghide('addEventRepeatUI');ghide('addEventRelatedtoUI');">Invite</a></td>
+					<td class="dvtTabCache" style="width:10px">&nbsp;</td>
+										<td id="cellTabAlarm" class="dvtUnSelectedCell" align="center" nowrap=""><a href="javascript:doNothing()" onclick="switchClass('cellTabInvite','off');switchClass('cellTabAlarm','on');switchClass('cellTabRepeat','off');switchClass('cellTabRelatedto','off');gshow('addEventAlarmUI','',document.EditView.date_start.value,document.EditView.due_date.value,document.EditView.starthr.value,document.EditView.startmin.value,document.EditView.startfmt.value,document.EditView.endhr.value,document.EditView.endmin.value,document.EditView.endfmt.value);ghide('addEventInviteUI');ghide('addEventRepeatUI');ghide('addEventRelatedtoUI');">Reminder</a></td>
+					<td class="dvtTabCache" style="width:10px">&nbsp;</td>
+										<td id="cellTabRepeat" class="dvtUnSelectedCell" align="center" nowrap=""><a href="javascript:doNothing()" onclick="switchClass('cellTabInvite','off');switchClass('cellTabAlarm','off');switchClass('cellTabRepeat','on');switchClass('cellTabRelatedto','off');ghide('addEventAlarmUI');ghide('addEventInviteUI');gshow('addEventRepeatUI','',document.EditView.date_start.value,document.EditView.due_date.value,document.EditView.starthr.value,document.EditView.startmin.value,document.EditView.startfmt.value,document.EditView.endhr.value,document.EditView.endmin.value,document.EditView.endfmt.value);ghide('addEventRelatedtoUI');">Repeat</a></td>
+										<td class="dvtTabCache" style="width:10px">&nbsp;</td>
+					<td id="cellTabRelatedto" class="dvtUnSelectedCell" align="center" nowrap=""><a href="javascript:doNothing()" onclick="switchClass('cellTabInvite','off');switchClass('cellTabAlarm','off');switchClass('cellTabRepeat','off');switchClass('cellTabRelatedto','on');ghide('addEventAlarmUI');ghide('addEventInviteUI');gshow('addEventRelatedtoUI','',document.EditView.date_start.value,document.EditView.due_date.value,document.EditView.starthr.value,document.EditView.startmin.value,document.EditView.startfmt.value,document.EditView.endhr.value,document.EditView.endmin.value,document.EditView.endfmt.value);ghide('addEventRepeatUI');">Related To</a></td>
+					<td class="dvtTabCache" style="width:100%">&nbsp;</td>
+				</tr>
+				</tbody></table>
+			</td>
+			</tr>
+			<tr>
+			<td width="100%" valign="top" align="left" class="dvtContentSpace" style="padding:10px;height:120px">
+			<!-- Invite UI -->
+				
+				<div id="addEventInviteUI" style="display:block;width:100%">
+				<table border="0" cellspacing="0" cellpadding="2" width="100%" bgcolor="#FFFFFF">
+				<tbody><tr>
+					<td valign="top"> 
+						<table border="0" cellspacing="0" cellpadding="2" width="100%">
+						<tbody><tr>
+							<td colspan="3">
+								<ul style="padding-left:20px">
+								<li>To invite, select the users from the "Available Users" list and click the "Add" button. 
+								</li><li>To remove, select the users from the "Selected Users" list and the click "Remove" button.								</li></ul>
+							</td>
+						</tr>
+						<tr>
+							<td><b>Available Users</b></td>
+							<td>&nbsp;</td>
+							<td><b>Selected Users</b></td>
+						</tr>
+						<tr>
+							<td width="40%" align="center" valign="top">
+							<select name="availableusers" id="availableusers" class="small" size="5" multiple="" style="height:70px;width:100%">
+															</select>
+								
+							</td>
+							<td width="20%" align="center" valign="top">
+								<input type="button" value="Add &gt;&gt;" class="crm button small save" style="width:100%" onclick="incUser('availableusers','selectedusers')"><br>
+								<input type="button" value="&lt;&lt; Remove " class="crm button small cancel" style="width:100%" onclick="rmvUser('selectedusers')">
+							</td>
+							<td width="40%" align="center" valign="top">
+								<select name="selectedusers" id="selectedusers" class="small" size="5" multiple="" style="height:70px;width:100%">
+								</select>
+								<div align="left"> Selected users will receive an email about the Event.								</div>
+							
+							</td>
+						</tr>
+						</tbody></table>
+							
+					
+					</td>
+				</tr>
+				</tbody></table>
+				</div>
+			
+			<!-- Reminder UI -->
+				<div id="addEventAlarmUI" style="display:none;width:100%">
+								<table bgcolor="#FFFFFF">
+					<tbody><tr><td>Send Reminder</td>
+						<td>
+					<input type="radio" name="set_reminder" value="Yes" onclick="showBlock('reminderOptions')">&nbsp;Yes&nbsp;
+					<input type="radio" name="set_reminder" value="No" onclick="fnhide('reminderOptions')">&nbsp;No&nbsp;
+							
+					</td></tr>
+				</tbody></table>
+				<div id="reminderOptions" style="display:none;width:100%">
+				<table border="0" cellspacing="0" cellpadding="2" width="100%" bgcolor="#FFFFFF">
+				<tbody><tr>
+					<td nowrap="" align="right" width="20%" valign="top">
+						<b>Remind on : </b>
+					</td>
+					<td width="80%">
+						<table border="0">
+						<tbody><tr>
+						<td colspan="2">
+							<select class="small" name="remdays">
+																<option value="0">0</option>
+																<option value="1">1</option>
+																<option value="2">2</option>
+																<option value="3">3</option>
+																<option value="4">4</option>
+																<option value="5">5</option>
+																<option value="6">6</option>
+																<option value="7">7</option>
+																<option value="8">8</option>
+																<option value="9">9</option>
+																<option value="10">10</option>
+																<option value="11">11</option>
+																<option value="12">12</option>
+																<option value="13">13</option>
+																<option value="14">14</option>
+																<option value="15">15</option>
+																<option value="16">16</option>
+																<option value="17">17</option>
+																<option value="18">18</option>
+																<option value="19">19</option>
+																<option value="20">20</option>
+																<option value="21">21</option>
+																<option value="22">22</option>
+																<option value="23">23</option>
+																<option value="24">24</option>
+																<option value="25">25</option>
+																<option value="26">26</option>
+																<option value="27">27</option>
+																<option value="28">28</option>
+																<option value="29">29</option>
+																<option value="30">30</option>
+																<option value="31">31</option>
+														</select>days 
+							<select class="small" name="remhrs">
+                                                                                                                                <option value="0">0</option>
+                                                                                                                                <option value="1">1</option>
+                                                                                                                                <option value="2">2</option>
+                                                                                                                                <option value="3">3</option>
+                                                                                                                                <option value="4">4</option>
+                                                                                                                                <option value="5">5</option>
+                                                                                                                                <option value="6">6</option>
+                                                                                                                                <option value="7">7</option>
+                                                                                                                                <option value="8">8</option>
+                                                                                                                                <option value="9">9</option>
+                                                                                                                                <option value="10">10</option>
+                                                                                                                                <option value="11">11</option>
+                                                                                                                                <option value="12">12</option>
+                                                                                                                                <option value="13">13</option>
+                                                                                                                                <option value="14">14</option>
+                                                                                                                                <option value="15">15</option>
+                                                                                                                                <option value="16">16</option>
+                                                                                                                                <option value="17">17</option>
+                                                                                                                                <option value="18">18</option>
+                                                                                                                                <option value="19">19</option>
+                                                                                                                                <option value="20">20</option>
+                                                                                                                                <option value="21">21</option>
+                                                                                                                                <option value="22">22</option>
+                                                                                                                                <option value="23">23</option>
+                                                        							</select>hrs							<select class="small" name="remmin">
+                                                                                                                                <option value="1">1</option>
+                                                                                                                                <option value="2">2</option>
+                                                                                                                                <option value="3">3</option>
+                                                                                                                                <option value="4">4</option>
+                                                                                                                                <option value="5">5</option>
+                                                                                                                                <option value="6">6</option>
+                                                                                                                                <option value="7">7</option>
+                                                                                                                                <option value="8">8</option>
+                                                                                                                                <option value="9">9</option>
+                                                                                                                                <option value="10">10</option>
+                                                                                                                                <option value="11">11</option>
+                                                                                                                                <option value="12">12</option>
+                                                                                                                                <option value="13">13</option>
+                                                                                                                                <option value="14">14</option>
+                                                                                                                                <option value="15">15</option>
+                                                                                                                                <option value="16">16</option>
+                                                                                                                                <option value="17">17</option>
+                                                                                                                                <option value="18">18</option>
+                                                                                                                                <option value="19">19</option>
+                                                                                                                                <option value="20">20</option>
+                                                                                                                                <option value="21">21</option>
+                                                                                                                                <option value="22">22</option>
+                                                                                                                                <option value="23">23</option>
+                                                                                                                                <option value="24">24</option>
+                                                                                                                                <option value="25">25</option>
+                                                                                                                                <option value="26">26</option>
+                                                                                                                                <option value="27">27</option>
+                                                                                                                                <option value="28">28</option>
+                                                                                                                                <option value="29">29</option>
+                                                                                                                                <option value="30">30</option>
+                                                                                                                                <option value="31">31</option>
+                                                                                                                                <option value="32">32</option>
+                                                                                                                                <option value="33">33</option>
+                                                                                                                                <option value="34">34</option>
+                                                                                                                                <option value="35">35</option>
+                                                                                                                                <option value="36">36</option>
+                                                                                                                                <option value="37">37</option>
+                                                                                                                                <option value="38">38</option>
+                                                                                                                                <option value="39">39</option>
+                                                                                                                                <option value="40">40</option>
+                                                                                                                                <option value="41">41</option>
+                                                                                                                                <option value="42">42</option>
+                                                                                                                                <option value="43">43</option>
+                                                                                                                                <option value="44">44</option>
+                                                                                                                                <option value="45">45</option>
+                                                                                                                                <option value="46">46</option>
+                                                                                                                                <option value="47">47</option>
+                                                                                                                                <option value="48">48</option>
+                                                                                                                                <option value="49">49</option>
+                                                                                                                                <option value="50">50</option>
+                                                                                                                                <option value="51">51</option>
+                                                                                                                                <option value="52">52</option>
+                                                                                                                                <option value="53">53</option>
+                                                                                                                                <option value="54">54</option>
+                                                                                                                                <option value="55">55</option>
+                                                                                                                                <option value="56">56</option>
+                                                                                                                                <option value="57">57</option>
+                                                                                                                                <option value="58">58</option>
+                                                                                                                                <option value="59">59</option>
+                                                        							</select>minutes&nbsp;before the event starts						</td>
+						</tr>
+						</tbody></table>
+					</td>
+				</tr>
+				<!-- This is now required as of now, as we aree not allowing to change the email id
+                                        and it is showing logged in User's email id, instead of Assigned to user's email id -->
+				<!--<tr>
+					<td nowrap align=right>
+					Send Reminder to :
+					</td>
+					<td >
+					<input type=text name="toemail" readonly="readonly" class=textbox style="width:90%" value="admin@gmail.com">
+					</td>
+				</tr>-->
+				</tbody></table>
+								</div>
+				</div>
+			<!-- Repeat UI -->
+				<div id="addEventRepeatUI" style="display:none;width:100%">
+							<table border="0" cellspacing="0" cellpadding="2" width="100%" bgcolor="#FFFFFF">
+				<tbody><tr>
+					<td nowrap="" align="right" width="20%" valign="top">
+					<strong>Repeat :</strong>
+					</td>
+					<td nowrap="" width="80%" valign="top">
+						<table border="0" cellspacing="0" cellpadding="0">
+						<tbody><tr>
+							<td width="20"><input type="checkbox" name="recurringcheck" onclick="showhide('repeatOptions')"></td>
+							<td>Enable Repeat</td>
+						</tr>
+						<tr>
+							<td colspan="2">
+							<div id="repeatOptions" style="display:none">
+								<table border="0" cellspacing="0" cellpadding="2" bgcolor="#FFFFFF">
+								<tbody><tr>
+								<td>
+									Repeat once in every								</td>
+								<td><select name="repeat_frequency" class="small">
+																	<option value="1">1</option>	
+																	<option value="2">2</option>	
+																	<option value="3">3</option>	
+																	<option value="4">4</option>	
+																	<option value="5">5</option>	
+																	<option value="6">6</option>	
+																	<option value="7">7</option>	
+																	<option value="8">8</option>	
+																	<option value="9">9</option>	
+																	<option value="10">10</option>	
+																	<option value="11">11</option>	
+																	<option value="12">12</option>	
+																	<option value="13">13</option>	
+																	<option value="14">14</option>	
+									
+								</select></td>
+								<td>
+									<select name="recurringtype" onchange="rptoptDisp(this)" class="small">
+										<option value="Daily">day(s)</option>
+										<option value="Weekly">Week(s)</option>
+										<option value="Monthly">Month(s)</option>
+										<option value="Yearly">Year</option>
+									</select>
+									<!-- Limit for Repeating Event -->
+									<b>Until:</b> <input type="text" name="calendar_repeat_limit_date" id="calendar_repeat_limit_date" class="textbox" style="width:90px" value="2026-05-06"></td><td align="left"><img border="0" src="themes/softed/images/btnL3Calendar.gif" alt="Set Date" title="Set Date" id="jscal_trigger_calendar_repeat_limit_date">
+									<script type="text/javascript">
+									Calendar.setup ({
+										inputField : "calendar_repeat_limit_date", ifFormat : "%Y-%m-%d", showsTime : false, button : "jscal_trigger_calendar_repeat_limit_date", singleClick : true, step : 1
+									})
+									</script>
+									<!-- END -->	
+								</td>
+								</tr>
+								</tbody></table>
+
+								<div id="repeatWeekUI" style="display:none;">
+								<table border="0" cellspacing="0" cellpadding="2">
+									<tbody><tr>
+								<td><input name="sun_flag" value="sunday" type="checkbox"></td><td>Sun</td>
+								<td><input name="mon_flag" value="monday" type="checkbox"></td><td>Mon</td>
+								<td><input name="tue_flag" value="tuesday" type="checkbox"></td><td>Tue</td>
+								<td><input name="wed_flag" value="wednesday" type="checkbox"></td><td>Wed</td>
+								<td><input name="thu_flag" value="thursday" type="checkbox"></td><td>Thu</td>
+								<td><input name="fri_flag" value="friday" type="checkbox"></td><td>Fri</td>
+								<td><input name="sat_flag" value="saturday" type="checkbox"></td><td>Sat</td>
+									</tr>
+								</tbody></table>
+								</div>
+
+								<div id="repeatMonthUI" style="display:none;">
+								<table border="0" cellspacing="0" cellpadding="2" bgcolor="#FFFFFF">
+									<tbody><tr>
+										<td>
+											<table border="0" cellspacing="0" cellpadding="2">
+												<tbody><tr>
+													<td><input type="radio" checked="" name="repeatMonth" value="date"></td><td>on</td><td><input type="text" class="textbox" style="width:20px" value="2" name="repeatMonth_date"></td><td>day of the month</td>
+												</tr>
+											</tbody></table>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<table border="0" cellspacing="0" cellpadding="2">
+												<tbody><tr>
+													<td>
+														<input type="radio" name="repeatMonth" value="day"></td>
+													<td>on</td>
+													<td>
+														<select name="repeatMonth_daytype">
+															<option value="first">First</option>
+															<option value="last">Last</option>
+														</select>
+													</td>
+													<td>
+														<select name="repeatMonth_day">
+															<option value="1">Monday</option>
+															<option value="2">Tuesday</option>
+															<option value="3">Wednesday</option>
+															<option value="4">Thursday</option>
+															<option value="5">Friday</option>
+															<option value="6">Saturday</option>
+														</select>
+													</td>
+												</tr>
+											</tbody></table>
+										</td>
+									</tr>
+								</tbody></table>
+								</div>
+								
+							</div>
+								
+							</td>
+						</tr>
+						</tbody></table>
+					</td>
+				</tr>
+				</tbody></table>
+								</div>
+				<div id="addEventRelatedtoUI" style="display:none;width:100%">
+					<table width="100%" cellpadding="5" cellspacing="0" border="0" bgcolor="#FFFFFF">
+										<tbody><tr>
+							<td width="15%"><b>Related To</b></td>
+							<td>
+								<input name="parent_id" value="" type="hidden">
+								<input name="del_actparent_rel" type="hidden">
+								<select name="parent_type" class="small" id="parent_type" onchange="document.EditView.parent_name.value='';document.EditView.parent_id.value=''">
+									<option value="Leads">Leads</option>
+									<option value="Accounts">Organizations</option>
+									<option value="Potentials">Opportunities</option>
+									<option value="HelpDesk">Trouble Tickets</option>
+									<option value="Campaigns">Campaigns</option>
+								</select>
+							</td>
+							<td>
+								<div id="eventrelatedto" align="left">
+								<input type="text" readonly="readonly" class="calTxt small" value="" name="parent_name">&nbsp;
+							<input type="button" name="selectparent" class="crmButton small edit" value="Select" onclick="return window.open('index.php?module='+document.EditView.parent_type.value+'&amp;action=Popup','test','width=640,height=602,resizable=0,scrollbars=0,top=150,left=200');">
+							<input type="button" value="del" class="crmButton small edit" onclick="document.EditView.del_actparent_rel.value=document.EditView.parent_id.value;document.EditView.parent_id.value='';document.EditView.parent_name.value='';">
+								</div>
+							</td>
+						</tr>
+											
+						<tr>
+						<td><b>Contacts</b></td>
+							<td colspan="2">
+								<input name="contactidlist" id="contactidlist" value="" type="hidden">
+								<input name="deletecntlist" id="deletecntlist" type="hidden">
+								<select name="contactlist" size="5" style="height: 85px;width:150px;" id="parentid" class="small" multiple="">
+								</select>
+								<input type="button" onclick="selectContact('true','general',document.EditView);" class="crmButton small edit" name="selectcnt" value="Select Contacts">
+								<input type="button" value="del" class="crmButton small edit" onclick="removeActContacts();">
+								
+							</td>
+						</tr>
+										</tbody></table>
+				</div>
+			</td>
+			</tr>
+			</tbody></table>
+			<!-- popup specific content fill in ends -->
+		</td>
+		</tr>
+	</tbody></table>
+		<br>
+	<table border="0" cellspacing="0" cellpadding="5" width="100%" class="layerPopupTransport">
+		<tbody><tr>
+			<td valign="top"></td>
+			<td align="center">
+				<input alt="Save [Alt+S]" title="Save [Alt+S]" accesskey="S" type="submit" name="eventsave" class="crm button small save" style="width:90px" value="Save">
+	<input alt="Cancel [Alt+X]" title="Cancel [Alt+X]" type="button" class="crm button small cancel" style="width:90px" name="eventcancel" value="Cancel" onclick="ghide('addEvent')">
+	  </td>
+	  </tr>
+	</tbody></table>
+  </form>
+  </div>
+							 
+	<!-- Add Activity DIV stops-->
+
+<div id="eventcalAction" class="calAction" style="width:125px;" onmouseout="fninvsh('eventcalAction')" onmouseover="fnvshNrm('eventcalAction')">
+	<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF">
+		<tbody><tr>
+			<td>
+															<a href="javascript:;" id="complete" onclick="fninvsh('eventcalAction')" class="calMnu">- Mark Held</a>
+						<a href="javascript:;" id="pending" onclick="fninvsh('eventcalAction')" class="calMnu">- Mark Not Held</a>
+							
+				<span style="border-top:1px dashed #CCCCCC;width:99%;display:block;"></span>
+				<a href="javascript:;" id="postpone" onclick="fninvsh('eventcalAction')" class="calMnu">- Postpone</a>
+				<a href="javascript:;" id="changeowner" onclick="cal_fnvshobj(this,'act_changeowner');fninvsh('eventcalAction')" class="calMnu">- Change Owner</a>
+								<a href="" id="actdelete" onclick="fninvsh('eventcalAction');return confirm('Are you sure?');" class="calMnu">- Delete</a>
+							</td>
+		</tr>
+	</tbody></table>
+</div>
+
+<!-- Dropdown for Add Event -->
+<div id="addEventDropDown" style="width: 160px; left: 80px; top: 297px; display: none;" onmouseover="fnShowEvent()" onmouseout="fnRemoveEvent()">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+		
+	<tbody><tr><td><a href="javascript:gshow('addEvent','Call','2026-05-05','2026-05-05','12','33','pm','01','28','pm','hourview','event');fnRemoveEvent();" id="addcall" class="drop_down">Call</a></td></tr>
+		
+	<tr><td><a href="javascript:gshow('addEvent','Meeting','2026-05-05','2026-05-05','12','33','pm','01','28','pm','hourview','event');fnRemoveEvent();" id="addmeeting" class="drop_down">Meeting</a></td></tr>
+	<tr><td><a href="javascript:gshow('createTodo','todo','2026-05-05','2026-05-05','12','33','pm','01','28','pm','hourview','event');fnRemoveEvent();" id="addtodo" class="drop_down">To Do</a></td></tr>
+</tbody></table>
+</div>
+<div class="calAddEvent layerPopup" style="display: none; width: 700px; left: 200px; top: 0px;" id="createTodo" align="center">
+<form name="createTodo" onsubmit="task_check_form();if(formValidate()) { VtigerJS_DialogBox.block(); } else { return false; }" method="POST" action="index.php">
+<input type="hidden" name="return_action" value="index">
+<input type="hidden" name="return_module" value="Calendar">
+  <input type="hidden" name="module" value="Calendar">
+  <input type="hidden" name="activity_mode" value="Task">
+  <input type="hidden" name="action" value="TodoSave">
+  <input type="hidden" name="view" value="week">
+  <input type="hidden" name="hour" value="12">
+  <input type="hidden" name="day" value="5">
+  <input type="hidden" name="month" value="5">
+  <input type="hidden" name="year" value="2026">
+  <input type="hidden" name="record" value="">
+  <input type="hidden" name="parenttab" value="My Home Page">
+  <input type="hidden" name="mode" value="">
+  <input type="hidden" name="task_time_start" id="task_time_start">
+  <input type="hidden" name="viewOption" value="">
+  <input type="hidden" name="subtab" value="">
+  <input type="hidden" name="maintab" value="Calendar">
+	<table border="0" cellspacing="0" cellpadding="5" width="100%" class="layerHeadingULine">
+		<tbody><tr style="cursor:move;">
+                	<td class="lvtHeaderText" id="moveTodo" align="left">Create To Do</td>
+			<td align="right"><a href="javascript:ghide('createTodo');"><img src="themes/images/close.gif" border="0" align="absmiddle"></a></td>
+		</tr>
+        </tbody></table>
+	<table border="0" cellspacing="0" cellpadding="5" width="95%" bgcolor="#FFFFFF">
+		<tbody><tr>
+			<td width="20%" align="right"><b><font color="red">*</font>To Do</b></td>
+                        <td width="80%" align="left"><input name="task_subject" type="text" value="" class="textbox" style="width:70%"></td>
+                </tr>
+				<tr>
+			<td align="right"><b>Description</b></td>
+			<td align="left"><textarea style="width: 100%; height: 60px;" name="task_description"></textarea></td>
+		</tr>
+				<tr>
+			<td colspan="2" align="center" width="80%">
+				<table border="0" cellpadding="3" cellspacing="0" width="80%">
+					<tbody><tr>
+						<td align="left">
+														<b>Status</b>
+													</td>
+						<td align="left">
+														<b>Priority</b>
+													</td>
+						<td align="left">
+														<b>Assigned To</b>
+													</td>
+					</tr>
+					<tr>
+						<td align="left" valign="top">
+														<select name="taskstatus" id="taskstatus" class="small"><option value="Not Started">Not Started</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option><option value="Pending Input">Pending Input</option><option value="Deferred">Deferred</option><option value="Planned">Planned</option></select>								
+						</td>
+						<td align="left" valign="top">
+														<select name="taskpriority" id="taskpriority" class="small"><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select>													</td>
+						<td align="left" valign="top">
+														<input type="radio" name="task_assigntype" checked="" value="U" onclick="toggleTaskAssignType(this.value)">&nbsp;User<input type="radio" name="task_assigntype" value="T" onclick="toggleTaskAssignType(this.value)">&nbsp;Group<span id="task_assign_user" style="display:block">
+				<select name="task_assigned_user_id" class="small"><option value="1" selected=""> Administrator</option></select>
+			</span><span id="task_assign_team" style="display:none">
+					<select name="task_assigned_group_id" class="small"><option value="3">Marketing Group</option><option value="4">Support Group</option><option value="2">Team Selling</option></select>
+				</span>													</td>
+					</tr>
+				</tbody></table>
+			</td>
+		</tr>
+		<tr><td colspan="2">    <hr noshade="noshade" size="1"></td></tr>
+	</tbody></table>
+	<table bgcolor="#ffffff" border="0" cellpadding="5" cellspacing="0" width="95%" align="center">
+		<tbody><tr><td>
+			<table border="0" cellpadding="2" cellspacing="0" width="100%" align="center">
+				<tbody><tr><td width="50%" valign="top" style="border-right:1px solid #dddddd">
+					<table border="0" cellspacing="0" cellpadding="2" width="95%" align="center">
+						<tbody><tr><td colspan="3" align="left"><b>Time &amp; Date</b></td></tr>
+						<tr><td colspan="3" align="left"><select class="small" name="starthr" id="starthr"><option value="12">12</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option></select>&nbsp;<select name="startmin" id="startmin" class="small"><option value="00" selected="">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select>&nbsp;<select name="startfmt" id="startfmt" class="small"><option value="am">AM</option><option value="pm">PM</option></select></td></tr>
+						<tr><td align="left">
+								<input type="text" name="task_date_start" id="task_date_start" class="textbox" style="width:90px" onchange="dochange('task_date_start','task_due_date');" value="2026-05-05"></td><td width="100%" align="left"><img border="0" src="themes/softed/images/btnL3Calendar.gif" alt="Set Date" title="Set Date" id="jscal_trigger_task_date_start">
+						<script type="text/javascript">
+						Calendar.setup ({
+							inputField : "task_date_start", ifFormat : "%Y-%m-%d", showsTime : false, button : "jscal_trigger_task_date_start", singleClick : true, step : 1
+						})
+						</script>
+						</td></tr>
+					</tbody></table></td>	
+					<td width="50%" valign="top">
+						<table border="0" cellpadding="2" cellspacing="0" width="95%" align="center">
+							<tbody><tr><td colspan="3" align="left"><b>Due Date</b></td></tr>
+							<tr><td align="left">
+									<input type="text" name="task_due_date" id="task_due_date" class="textbox" style="width:90px" value="2026-05-06"></td><td width="100%" align="left"><img border="0" src="themes/softed/images/btnL3Calendar.gif" alt="Set Date" title="Set Date" id="jscal_trigger_task_due_date">
+						<script type="text/javascript">
+						Calendar.setup ({
+							inputField : "task_due_date", ifFormat : "%Y-%m-%d", showsTime : false, button : "jscal_trigger_task_due_date", singleClick : true, step : 1
+						})
+						</script>
+						</td></tr>
+					</tbody></table></td>
+				</tr>
+			</tbody></table>
+		</td></tr>
+		<tr><td>&nbsp;</td></tr>
+	</tbody></table>
+					
+		<table align="center" border="0" cellpadding="0" cellspacing="0" width="95%" bgcolor="#FFFFFF">
+		<tbody><tr>
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3" width="100%">
+					<tbody><tr>
+						<td class="dvtTabCache" style="width:10px" nowrap="nowrap">&nbsp;</td>
+												<td id="cellTabNotification" class="dvtSelectedCell" align="center" nowrap=""><a href="javascript:doNothing()" onclick="switchClass('cellTabNotification','on');switchClass('cellTabtodoRelatedto','off');gshow('addTaskAlarmUI','todo',document.createTodo.task_date_start.value,document.createTodo.task_due_date.value,document.createTodo.starthr.value,document.createTodo.startmin.value,document.createTodo.startfmt.value,'','','',document.createTodo.viewOption.value,document.createTodo.subtab.value);ghide('addTaskRelatedtoUI');">Notification</a></td>
+												<td class="dvtTabCache" style="width: 10px;" nowrap="nowrap">&nbsp;</td>
+												<td id="cellTabtodoRelatedto" class="dvtUnSelectedCell" align="center" nowrap=""><a href="javascript:doNothing()" onclick="switchClass('cellTabtodoRelatedto','on'); switchClass('cellTabNotification','off');gshow('addTaskRelatedtoUI','todo',document.createTodo.task_date_start.value,document.createTodo.task_due_date.value,document.createTodo.starthr.value,document.createTodo.startmin.value,document.createTodo.startfmt.value,'','','',document.createTodo.viewOption.value,document.createTodo.subtab.value);ghide('addTaskAlarmUI');">Related To</a></td>					
+							
+						<td class="dvtTabCache" style="width: 100%;">&nbsp;</td>
+					</tr>
+				</tbody></table>
+			</td>
+		</tr>
+		<tr>
+			<td width="100%" valign="top" align="left" class="dvtContentSpace" style="padding:10px;height:120px">
+		<!-- Reminder UI -->
+		<div id="addTaskAlarmUI" style="display:block;width:100%">
+		                <table>
+			<tbody><tr><td>Send Notification</td><td>
+				<input name="task_sendnotification" type="checkbox">
+			</td></tr>
+                </tbody></table>
+				</div>
+		<div id="addTaskRelatedtoUI" style="display:none;width:100%">
+			<table width="100%" cellpadding="5" cellspacing="0" border="0">
+						<tbody><tr>
+				<td><b>Related To</b></td>
+				<td>
+					<input name="task_parent_id" type="hidden" value="">
+					<input name="del_actparent_rel" type="hidden">
+						<select name="task_parent_type" class="small" id="task_parent_type" onchange="document.createTodo.task_parent_name.value='';document.createTodo.task_parent_id.value=''">
+						<option value="Leads">Leads</option>
+						<option value="Accounts">Organizations</option>
+						<option value="Potentials">Opportunities</option>
+						<option value="HelpDesk">Trouble Tickets</option>
+						<option value="Campaigns">Campaigns</option>
+						<option value="Quotes">Quotes</option>
+						<option value="PurchaseOrder">Purchase Order</option>
+						<option value="SalesOrder">Sales Order</option>
+						<option value="Invoice">Invoice</option>
+						</select>
+				</td>
+				<td>
+					<div id="taskrelatedto" align="left">
+					<input name="task_parent_name" readonly="" type="text" class="calTxt small" value="">
+					<input type="button" name="selectparent" class="crmButton small edit" value="Select" onclick="return window.open('index.php?module='+document.createTodo.task_parent_type.value+'&amp;action=Popup&amp;maintab=Calendar','test','width=640,height=602,resizable=0,scrollbars=0,top=150,left=200');">
+					<input type="button" value="del" class="crmButton small edit" onclick="document.createTodo.del_actparent_rel.value=document.createTodo.task_parent_id.value;document.createTodo.task_parent_id.value='';document.createTodo.task_parent_name.value='';">
+					</div>
+				</td>
+			</tr>
+							
+			<tr>
+			<td><b>Contact Name</b></td>
+			<td colspan="2">
+				<input name="task_contact_name" id="contact_name" readonly="" type="text" class="calTxt" value=""><input name="task_contact_id" id="contact_id" type="hidden" value="">&nbsp;
+				<input name="deletecntlist" id="deletecntlist" type="hidden">
+				<input type="button" onclick="selectContact('false','task',document.createTodo);" class="crmButton small edit" name="selectcnt" value="Select Contact">
+				<input type="button" value="del" class="crmButton small edit" onclick="document.createTodo.deletecntlist.value=document.createTodo.task_contact_name.value;document.createTodo.task_contact_name.value=&quot;&quot;;document.createTodo.task_contact_id.value=&quot;&quot;;">
+			</td>
+			  </tr>
+						                  </tbody></table>
+					                  </div>
+		</td></tr>
+                <!-- Repeat UI -->
+	</tbody></table>
+		<br>
+
+                <table border="0" cellspacing="0" cellpadding="5" width="100%" class="layerPopupTransport">
+                <tbody><tr>
+                        <td valign="top"></td>
+                        <td align="center">
+				<input alt="Save [Alt+S]" title="Save [Alt+S]" accesskey="S" type="submit" name="todosave" class="crm button small save" style="width:90px" value="Save">
+		<input alt="Cancel [Alt+X]" title="Cancel [Alt+X]" type="button" class="crm button small cancel" style="width:90px" name="todocancel" value="Cancel" onclick="ghide('createTodo')">
+	</td></tr></tbody></table>
+  </form>
+  <script>
+  	var fieldname = new Array('task_subject','task_date_start','task_time_start','task_due_date','taskstatus');
+	var fieldlabel = new Array('Subject','Start Date','Time','Due Date','Status');
+	var fielddatatype = new Array('V~M','D~M~time_start','T~O','D~M~OTH~GE~task_date_start~Start Date & Time','V~O');
+  </script>
+  </div>
+
+<div id="act_changeowner" class="statechange" style="left:250px;top:200px;z-index:5000">
+	<form name="change_owner">
+	<input type="hidden" value="" name="idlist" id="idlist">
+	<input type="hidden" value="" name="action">
+	<input type="hidden" value="" name="hour">
+	<input type="hidden" value="" name="day">
+	<input type="hidden" value="" name="month">
+	<input type="hidden" value="" name="year">
+	<input type="hidden" value="" name="view">
+	<input type="hidden" value="" name="module">
+	<input type="hidden" value="" name="subtab">
+	<table width="100%" border="0" cellpadding="3" cellspacing="0">
+		<tbody><tr>
+		<td class="genHeaderSmall" align="left" style="border-bottom:1px solid #CCCCCC;" width="60%">Change Owner</td>
+			<td style="border-bottom: 1px solid rgb(204, 204, 204);">&nbsp;</td>
+			<td align="right" style="border-bottom:1px solid #CCCCCC;" width="40%"><a href="javascript:fninvsh('act_changeowner')"><img src="themes/images/close.gif" align="absmiddle" border="0"></a></td>
+		</tr>
+		<tr>
+		        <td colspan="3">&nbsp;</td>
+	</tr>
+	<tr>
+	<td width="50%"><b>Transfer Ownership to</b></td>
+	        <td width="2%"><b>:</b></td>
+        	<td width="48%">
+		
+            <input type="radio" id="user_checkbox" name="user_lead_owner" onclick="checkgroup();" checked="">User&nbsp;
+							<input type="radio" id="group_checkbox" name="user_lead_owner" onclick="checkgroup();">Group<br>
+				<select name="lead_group_owner" id="lead_group_owner" class="detailedViewTextBox" style="display:none;">    
+					<option value="3">Marketing Group</option><option value="4">Support Group</option><option value="2">Team Selling</option>  
+				</select>
+			            <select name="lead_owner" id="lead_owner" class="detailedViewTextBox" style="display:block">
+				<option value="1" selected=""> Administrator</option>            </select>
+        	</td>
+	</tr>
+	<tr><td colspan="3" style="border-bottom:1px dashed #CCCCCC;">&nbsp;</td></tr>
+	<tr>
+        	<td colspan="3" align="center">
+	        &nbsp;&nbsp;
+<input type="button" name="button" class="crm button small save" value="Update Owner" onclick="calendarChangeOwner();fninvsh('act_changeowner');">
+		        <input type="button" name="button" class="crm button small cancel" value="Cancel" onclick="fninvsh('act_changeowner')">	
+		</td>
+	</tr>
+	</tbody></table>
+	</form>
+</div>
+
+
+<div id="taskcalAction" class="calAction" style="width:125px;" onmouseout="fninvsh('taskcalAction')" onmouseover="fnvshNrm('taskcalAction')">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF">
+                <tbody><tr>
+                        <td>
+										                                	<a href="" id="taskcomplete" onclick="fninvsh('taskcalAction');" class="calMnu">- Mark Completed</a>
+        	                        	<a href="" id="taskpending" onclick="fninvsh('taskcalAction');" class="calMnu">- Mark Deferred</a>
+							
+						
+                                <span style="border-top:1px dashed #CCCCCC;width:99%;display:block;"></span>
+                                <a href="" id="taskpostpone" onclick="fninvsh('taskcalAction');" class="calMnu">- Postpone</a>
+                                <a href="" id="taskchangeowner" onclick="cal_fnvshobj(this,'act_changeowner'); fninvsh('taskcalAction');" class="calMnu">- Change Owner</a>
+                                                                <a href="" id="taskactdelete" onclick="fninvsh('taskcalAction');return confirm('Are you sure?');" class="calMnu">- Delete</a>
+                                
+                        </td>
+                </tr>
+        </tbody></table>
+</div>
+<script>
+	//for move addEventUI
+	var theEventHandle = document.getElementById("moveEvent");
+	var theEventRoot   = document.getElementById("addEvent");
+	Drag.init(theEventHandle, theEventRoot);
+
+	//for move addToDo
+	var theTodoHandle = document.getElementById("moveTodo");
+	var theTodoRoot   = document.getElementById("createTodo");
+	Drag.init(theTodoHandle, theTodoRoot);
+</script>
+
+<script type="text/javascript" src="include/js/FieldDependencies.js"></script>
+<script type="text/javascript" src="modules/com_vtiger_workflow/resources/jquery-1.2.6.js"></script>
+<script type="text/javascript">
+	jQuery.noConflict();
+</script>
+<script type="text/javascript">
+	jQuery(document).ready(function() { 
+					});
+</script>
+<script type="text/javascript">
+function triggerOnChangeHandler(elementName, formName) {
+	if(typeof(formName) == 'undefined') {
+		formName = document.forms['EditView'];
+	}
+	jQuery('[name="'+elementName+'"]', formName).trigger('change');
+}
+</script><table border="0" cellspacing="0" cellpadding="0" width="100%" class="small">
+
+<tbody><tr><td style="height:2px"></td></tr>
+<tr>
+	<td width="10%" style="padding-left:10px;padding-right:30px" class="moduleName" nowrap=""> <a class="hdrLink" href="index.php?action=index&amp;module=Calendar&amp;parenttab=My Home Page">Calendar</a></td>
+
+	<td nowrap="" width="8%">
+		<table border="0" cellspacing="0" cellpadding="0">
+		<tbody><tr>
+			<td class="sep1" style="width:1px;"></td>
+			<td class="small">
+				<table border="0" cellspacing="0" cellpadding="5">
+				<tbody><tr>
+					 <td style="padding-left:10px"><img src="themes/images/btnL3Add-Faded.gif" border="0"></td>
+					 <td style="padding-right:10px"><img src="themes/images/btnL3Search-Faded.gif" border="0"></td>
+		</tr>
+		</tbody></table>
+	</td>
+			</tr>
+			</tbody></table>
+	</td>
+	<td width="20">&nbsp;</td>
+                <td class="small" width="10%" align="left">
+
+				<table border="0" cellspacing="0" cellpadding="5">
+
+					<tbody><tr>               <td style="padding-right:0px;padding-left:10px;"><a href="javascript:;" onclick="fnvshobj(this,&quot;miniCal&quot;);getMiniCal(&quot;parenttab=My Home Page&quot;);"><img src="themes/softed/images/btnL3Calendar.gif" alt="Open Calendar..." title="Open Calendar..." border="0"></a></td>               <td style="padding-right:0px"><a href="javascript:;"><img src="themes/softed/images/btnL3Clock.gif" alt="Show World Clock..." title="Show World Clock..." border="0" onclick="fnvshobj(this,'wclock');"></a></td>               <td style="padding-right:0px"><a href="#"><img src="themes/softed/images/btnL3Calc.gif" alt="Open Calculator..." title="Open Calculator..." border="0" onclick="fnvshobj(this,'calculator_cont');fetch_calc();"></a></td>               <td style="padding-right:10px"><a href="javascript:;" onclick="return window.open(&quot;index.php?module=Home&amp;action=vtchat&quot;,&quot;Chat&quot;,&quot;width=600,height=450,resizable=1,scrollbars=1&quot;);"><img src="themes/softed/images/tbarChat.gif" alt="Chat..." title="Chat..." border="0"></a></td> 
+					<td style="padding-right:10px"><img src="themes/softed/images/btnL3Tracker.gif" alt="Last Viewed" title="Last Viewed" border="0" onclick="fnvshobj(this,'tracker');"></td>
+				</tr>
+				</tbody></table>
+	</td>
+	<td width="20">&nbsp;</td>
+               <td class="small" align="left" width="5%">
+
+		<table border="0" cellspacing="0" cellpadding="5">
+			<tbody><tr>
+				<td style="padding-right:0px;padding-left:10px;"><img src="themes/images/tbarImport-Faded.gif" border="0"></td>
+		<td style="padding-right:10px"><img src="themes/images/tbarExport-Faded.gif" border="0"></td>
+			</tr>
+		</tbody></table>	
+	</td>
+	<td width="20">&nbsp;</td>
+                <td class="small" align="left">	
+				<table border="0" cellspacing="0" cellpadding="5">
+				<tbody><tr><td style="padding-left:10px;"><a href="index.php?module=Settings&amp;action=ModuleManager&amp;module_settings=true&amp;formodule=Calendar&amp;parenttab=Settings"><img src="themes/softed/images/settingsBox.png" alt="Settings" title="Settings" border="0"></a></td></tr>
+				</tbody></table>
+	</td>			
+	</tr>
+	</tbody></table>
+	
+	
+	
+	<table border="0" cellspacing="0" cellpadding="0" width="98%" align="center">
+	     <tbody><tr>
+		     <td valign="top"><img src="themes/softed/images/showPanelTopLeft.gif"></td>
+
+		     	<td class="showPanelBg" valign="top" width="100%" style="padding:10px;">
+			
+			<!-- Calendar Tabs starts -->
+			<div class="small" style="padding: 10px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+				<tbody><tr>
+					<td>
+						<table class="small" border="0" cellpadding="3" cellspacing="0" width="100%">
+							<tbody><tr>
+								<td class="dvtTabCache" style="width: 10px;" nowrap="nowrap">&nbsp;</td>
+								<td class="dvtSelectedCell" align="center" nowrap="nowrap">Calendar</td>	
+								<td class="dvtTabCache" style="width: 10px;">&nbsp;</td>
+								<td class="dvtUnSelectedCell" align="center" nowrap="nowrap"><a href="index.php?action=ListView&amp;module=Calendar&amp;parenttab=My Home Page">All Events &amp; Todos</a></td>
+								<td class="dvtTabCache" style="width: 100%;">&nbsp;</td>
+							</tr>
+						</tbody></table>
+					</td>
+				</tr>
+				<tr>
+					<td align="left" valign="top">
+						<table class="dvtContentSpace" border="0" cellpadding="3" cellspacing="0" width="100%">
+							<tbody><tr>
+								<td align="left">
+								<!-- content cache -->
+									<table border="0" cellpadding="0" cellspacing="0" width="100%">
+									<tbody><tr>
+										<td style="padding: 10px;">
+		
+<div id="miniCal" style="width:300px; position:absolute; display:none; left:100px; top:100px; z-index:100000; background-color:white"></div>
+		<div id="calSettings" class="layerPopup calSettings" style="display:none;width:500px;" align="center"></div>
+		<div id="dataArray"></div>
+		<table class="small calHdr" align="center" border="0" cellpadding="5" cellspacing="0" width="100%"><tbody><tr><!-- day week month buttons --> <td style="border-left: 1px solid #666666;" class="calUnSel"><a href="index.php?module=Calendar&amp;action=index&amp;view=day&amp;hour=12&amp;day=5&amp;month=5&amp;year=2026&amp;viewOption=hourview&amp;subtab=event&amp;parenttab=My Home Page">Day</a></td><td class="calSel">Week</td><td class="calUnSel"><a href="index.php?module=Calendar&amp;action=index&amp;view=month&amp;hour=12&amp;day=5&amp;month=5&amp;year=2026&amp;viewOption=hourview&amp;subtab=event&amp;parenttab=My Home Page">Month</a></td><td class="calUnSel"><a href="index.php?module=Calendar&amp;action=index&amp;view=year&amp;hour=12&amp;day=5&amp;month=5&amp;year=2026&amp;viewOption=hourview&amp;subtab=event&amp;parenttab=My Home Page">Year</a></td><td width="30%">
+			<table border="0" cellpadding="0" cellspacing="0">
+			<tbody><tr>
+				<td><a href="index.php?action=index&amp;module=Calendar&amp;view=week&amp;hour=0&amp;day=27&amp;month=4&amp;year=2026&amp;viewOption=hourview&amp;subtab=event&amp;parenttab=My Home Page&amp;onlyforuser=1" onclick="VtigerJS_DialogBox.block();return true;"><img src="themes/softed/images/cal_prev_nav.gif" border="0" align="absmiddle"></a>
+				</td><td class="calendarNav">4 May 2026 - 10 May 2026</td><td><a href="index.php?action=index&amp;module=Calendar&amp;view=week&amp;hour=0&amp;day=11&amp;month=5&amp;year=2026&amp;viewOption=hourview&amp;subtab=event&amp;parenttab=My Home Page&amp;onlyforuser=1" onclick="VtigerJS_DialogBox.block();return true;"><img src="themes/softed/images/cal_next_nav.gif" border="0" align="absmiddle"></a>
+		     </td></tr>
+		    </tbody></table>
+		</td><td width="2%"><img onclick="fnvshobj(this,&quot;miniCal&quot;); getMiniCal(&quot;view=week&amp;hour=12&amp;day=5&amp;month=5&amp;year=2026&amp;viewOption=hourview&amp;subtab=event&amp;parenttab=My Home Page&quot;);" src="themes/softed/images/btnL3Calendar.gif" alt="Open Calendar..." title="Open Calendar..." align="absmiddle" border="0"></td><td width="20%"><img onclick="fnvshobj(this,&quot;calSettings&quot;); getCalSettings(&quot;view=week&amp;hour=12&amp;day=5&amp;month=5&amp;year=2026&amp;viewOption=hourview&amp;subtab=event&amp;parenttab=My Home Page&quot;);" src="themes/softed/images/tbarSettings.gif" alt="Settings" title="Settings" align="absmiddle" border="0"></td><td class="calHdr calTopRight componentName">Calendar</td></tr>			<tr>
+				<td colspan="8" class="calBorder">
+					<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+						<tbody><tr>
+							<td>
+							
+								<table class="small" border="0" cellpadding="3" cellspacing="0" width="100%">
+									<tbody><tr>
+										<td class="dvtTabCache" style="width: 10px;" nowrap="nowrap">&nbsp;</td>
+										<td class="dvtSelectedCell" id="pi" align="center" nowrap="nowrap" width="75">Events</td>
+										<td class="dvtTabCache" style="width: 10px;" nowrap="nowrap">&nbsp;</td>
+										<td class="dvtUnSelectedCell" style="width:100px;" id="mi" align="center" nowrap="nowrap"><a href="index.php?module=Calendar&amp;action=index&amp;view=week&amp;hour=12&amp;day=5&amp;month=5&amp;year=2026&amp;viewOption=hourview&amp;subtab=todo&amp;parenttab=My Home Page&amp;onlyforuser=1">To Dos</a></td>
+										<td class="dvtTabCache" nowrap="nowrap">&nbsp;</td>
+									</tr>
+								</tbody></table>
+							</td>
+						</tr>
+						<tr>
+							<td class="calInnerBorder" align="left" bgcolor="#ffffff" valign="top">
+			<div style="display: block;" id="mnuTab">
+			<form name="EventViewOption" method="POST" action="index.php" style="display:inline;">
+			<input type="hidden" id="complete_view" name="complete_view" value="">
+			<table align="center" border="0" cellpadding="5" cellspacing="0" width="98%">
+			<tbody><tr><td colspan="3">&nbsp;</td></tr><tr>
+				<td>
+				<table><tbody><tr><td class="calAddButton" style="cursor:pointer;height:30px" align="center" width="15%" onmouseover="fnAddEvent(this,&quot;addEventDropDown&quot;,&quot;2026-05-05&quot;,&quot;2026-05-05&quot;,&quot;12&quot;,&quot;33&quot;,&quot;pm&quot;,&quot;01&quot;,&quot;28&quot;,&quot;pm&quot;,&quot;hourview&quot;,&quot;event&quot;,&quot;Call;Meeting;&quot;);">
+					Add
+					<img src="themes/softed/images/menuDnArrow.gif" style="padding-left: 5px;" border="0">
+				</td></tr></tbody></table> </td><td align="center" width="43%"><span id="total_activities">My Total Events :&nbsp;0</span></td>
+				<td align="center" width="40%"><table border="0" cellspacing="0" cellpadding="2"><tbody><tr><td class="small"><b>View : </b></td><td><input type="hidden" name="view" value="week">
+			<input type="hidden" name="hour" value="12">
+			<input type="hidden" name="day" value="5">
+			<input type="hidden" name="week" value="19">
+			<input type="hidden" name="month" value="5">
+			<input type="hidden" name="year" value="2026">
+			<input type="hidden" name="parenttab" value="My Home Page">
+			<input type="hidden" name="module" value="Calendar">
+			<input type="hidden" name="return_module" value="Calendar">
+			<input type="hidden" name="action" value="">
+			<input type="hidden" name="return_action" value="">
+							 
+		        <select name="viewOption" class="importBox" id="view_Option" onchange="fnRedirect();"><option value="listview">List View</option>
+			 <option value="hourview" selected="">Weekly Calendar View</option></select><span style="padding-left: 10px; padding-right: 10px;"><b>of : </b><select class="small" onchange="fnRedirect();" name="onlyforuser"><option value="ALL">All</option><option value="1" selected="true">Mine</option></select></span></td></tr></tbody></table>
+				</td>
+			</tr>
+		</tbody></table></form><br><!-- HOUR VIEW LAYER STARTS HERE -->
+		<div id="hrView" align="center"><table border="0" cellpadding="10" cellspacing="0" width="98%" class="calDayHour" style="background-color: #dadada"><tbody><tr><td width="12%" class="lvtCol" bgcolor="blue" valign="top"><img onclick="document.EventViewOption.complete_view.value=1;fnRedirect();" src="themes/images/inactivate.gif" border="0"></td><td width="12%" class="lvtCol" bgcolor="blue" valign="top"><a href="index.php?module=Calendar&amp;action=index&amp;view=day&amp;&amp;hour=0&amp;day=4&amp;month=5&amp;year=2026&amp;parenttab=My Home Page">4 - Mon</a></td><td width="12%" class="lvtCol" bgcolor="blue" valign="top"><a href="index.php?module=Calendar&amp;action=index&amp;view=day&amp;&amp;hour=0&amp;day=5&amp;month=5&amp;year=2026&amp;parenttab=My Home Page">5 - Tue</a></td><td width="12%" class="lvtCol" bgcolor="blue" valign="top"><a href="index.php?module=Calendar&amp;action=index&amp;view=day&amp;&amp;hour=0&amp;day=6&amp;month=5&amp;year=2026&amp;parenttab=My Home Page">6 - Wed</a></td><td width="12%" class="lvtCol" bgcolor="blue" valign="top"><a href="index.php?module=Calendar&amp;action=index&amp;view=day&amp;&amp;hour=0&amp;day=7&amp;month=5&amp;year=2026&amp;parenttab=My Home Page">7 - Thu</a></td><td width="12%" class="lvtCol" bgcolor="blue" valign="top"><a href="index.php?module=Calendar&amp;action=index&amp;view=day&amp;&amp;hour=0&amp;day=8&amp;month=5&amp;year=2026&amp;parenttab=My Home Page">8 - Fri</a></td><td width="12%" class="lvtCol" bgcolor="blue" valign="top"><a href="index.php?module=Calendar&amp;action=index&amp;view=day&amp;&amp;hour=0&amp;day=9&amp;month=5&amp;year=2026&amp;parenttab=My Home Page">9 - Sat</a></td><td width="12%" class="lvtCol" bgcolor="blue" valign="top"><a href="index.php?module=Calendar&amp;action=index&amp;view=day&amp;&amp;hour=0&amp;day=10&amp;month=5&amp;year=2026&amp;parenttab=My Home Page">10 - Sun</a></td></tr></tbody></table><table border="0" cellpadding="10" cellspacing="1" width="98%" class="calDayHour" style="background-color: #dadada"><tbody><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">08:00AM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0408am')" onmouseout="fnHide_Event('create_2026-05-0408am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0408am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','08','00','am','09','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0508am')" onmouseout="fnHide_Event('create_2026-05-0508am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0508am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','08','00','am','09','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0608am')" onmouseout="fnHide_Event('create_2026-05-0608am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0608am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','08','00','am','09','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0708am')" onmouseout="fnHide_Event('create_2026-05-0708am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0708am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','08','00','am','09','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0808am')" onmouseout="fnHide_Event('create_2026-05-0808am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0808am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','08','00','am','09','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0908am')" onmouseout="fnHide_Event('create_2026-05-0908am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0908am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','08','00','am','09','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1008am')" onmouseout="fnHide_Event('create_2026-05-1008am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1008am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','08','00','am','09','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">09:00AM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0409am')" onmouseout="fnHide_Event('create_2026-05-0409am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0409am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','09','00','am','10','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0509am')" onmouseout="fnHide_Event('create_2026-05-0509am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0509am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','09','00','am','10','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0609am')" onmouseout="fnHide_Event('create_2026-05-0609am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0609am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','09','00','am','10','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0709am')" onmouseout="fnHide_Event('create_2026-05-0709am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0709am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','09','00','am','10','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0809am')" onmouseout="fnHide_Event('create_2026-05-0809am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0809am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','09','00','am','10','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0909am')" onmouseout="fnHide_Event('create_2026-05-0909am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0909am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','09','00','am','10','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1009am')" onmouseout="fnHide_Event('create_2026-05-1009am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1009am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','09','00','am','10','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">10:00AM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0410am')" onmouseout="fnHide_Event('create_2026-05-0410am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0410am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','10','00','am','11','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0510am')" onmouseout="fnHide_Event('create_2026-05-0510am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0510am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','10','00','am','11','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0610am')" onmouseout="fnHide_Event('create_2026-05-0610am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0610am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','10','00','am','11','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0710am')" onmouseout="fnHide_Event('create_2026-05-0710am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0710am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','10','00','am','11','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0810am')" onmouseout="fnHide_Event('create_2026-05-0810am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0810am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','10','00','am','11','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0910am')" onmouseout="fnHide_Event('create_2026-05-0910am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0910am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','10','00','am','11','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1010am')" onmouseout="fnHide_Event('create_2026-05-1010am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1010am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','10','00','am','11','00','am','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">11:00AM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0411am')" onmouseout="fnHide_Event('create_2026-05-0411am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0411am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','11','00','am','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0511am')" onmouseout="fnHide_Event('create_2026-05-0511am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0511am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','11','00','am','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0611am')" onmouseout="fnHide_Event('create_2026-05-0611am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0611am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','11','00','am','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0711am')" onmouseout="fnHide_Event('create_2026-05-0711am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0711am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','11','00','am','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0811am')" onmouseout="fnHide_Event('create_2026-05-0811am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0811am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','11','00','am','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0911am')" onmouseout="fnHide_Event('create_2026-05-0911am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0911am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','11','00','am','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1011am')" onmouseout="fnHide_Event('create_2026-05-1011am')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1011am" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','11','00','am','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">12:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0412pm')" onmouseout="fnHide_Event('create_2026-05-0412pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0412pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','12','00','pm','01','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0512pm')" onmouseout="fnHide_Event('create_2026-05-0512pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0512pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','12','00','pm','01','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0612pm')" onmouseout="fnHide_Event('create_2026-05-0612pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0612pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','12','00','pm','01','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0712pm')" onmouseout="fnHide_Event('create_2026-05-0712pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0712pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','12','00','pm','01','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0812pm')" onmouseout="fnHide_Event('create_2026-05-0812pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0812pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','12','00','pm','01','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0912pm')" onmouseout="fnHide_Event('create_2026-05-0912pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0912pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','12','00','pm','01','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1012pm')" onmouseout="fnHide_Event('create_2026-05-1012pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1012pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','12','00','pm','01','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">01:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0401pm')" onmouseout="fnHide_Event('create_2026-05-0401pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0401pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','01','00','pm','02','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0501pm')" onmouseout="fnHide_Event('create_2026-05-0501pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0501pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','01','00','pm','02','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0601pm')" onmouseout="fnHide_Event('create_2026-05-0601pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0601pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','01','00','pm','02','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0701pm')" onmouseout="fnHide_Event('create_2026-05-0701pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0701pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','01','00','pm','02','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0801pm')" onmouseout="fnHide_Event('create_2026-05-0801pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0801pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','01','00','pm','02','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0901pm')" onmouseout="fnHide_Event('create_2026-05-0901pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0901pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','01','00','pm','02','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1001pm')" onmouseout="fnHide_Event('create_2026-05-1001pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1001pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','01','00','pm','02','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">02:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0402pm')" onmouseout="fnHide_Event('create_2026-05-0402pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0402pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','02','00','pm','03','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0502pm')" onmouseout="fnHide_Event('create_2026-05-0502pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0502pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','02','00','pm','03','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0602pm')" onmouseout="fnHide_Event('create_2026-05-0602pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0602pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','02','00','pm','03','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0702pm')" onmouseout="fnHide_Event('create_2026-05-0702pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0702pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','02','00','pm','03','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0802pm')" onmouseout="fnHide_Event('create_2026-05-0802pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0802pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','02','00','pm','03','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0902pm')" onmouseout="fnHide_Event('create_2026-05-0902pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0902pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','02','00','pm','03','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1002pm')" onmouseout="fnHide_Event('create_2026-05-1002pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1002pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','02','00','pm','03','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">03:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0403pm')" onmouseout="fnHide_Event('create_2026-05-0403pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0403pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','03','00','pm','04','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0503pm')" onmouseout="fnHide_Event('create_2026-05-0503pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0503pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','03','00','pm','04','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0603pm')" onmouseout="fnHide_Event('create_2026-05-0603pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0603pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','03','00','pm','04','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0703pm')" onmouseout="fnHide_Event('create_2026-05-0703pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0703pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','03','00','pm','04','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0803pm')" onmouseout="fnHide_Event('create_2026-05-0803pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0803pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','03','00','pm','04','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0903pm')" onmouseout="fnHide_Event('create_2026-05-0903pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0903pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','03','00','pm','04','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1003pm')" onmouseout="fnHide_Event('create_2026-05-1003pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1003pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','03','00','pm','04','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">04:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0404pm')" onmouseout="fnHide_Event('create_2026-05-0404pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0404pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','04','00','pm','05','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0504pm')" onmouseout="fnHide_Event('create_2026-05-0504pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0504pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','04','00','pm','05','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0604pm')" onmouseout="fnHide_Event('create_2026-05-0604pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0604pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','04','00','pm','05','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0704pm')" onmouseout="fnHide_Event('create_2026-05-0704pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0704pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','04','00','pm','05','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0804pm')" onmouseout="fnHide_Event('create_2026-05-0804pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0804pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','04','00','pm','05','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0904pm')" onmouseout="fnHide_Event('create_2026-05-0904pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0904pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','04','00','pm','05','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1004pm')" onmouseout="fnHide_Event('create_2026-05-1004pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1004pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','04','00','pm','05','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">05:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0405pm')" onmouseout="fnHide_Event('create_2026-05-0405pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0405pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','05','00','pm','06','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0505pm')" onmouseout="fnHide_Event('create_2026-05-0505pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0505pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','05','00','pm','06','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0605pm')" onmouseout="fnHide_Event('create_2026-05-0605pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0605pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','05','00','pm','06','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0705pm')" onmouseout="fnHide_Event('create_2026-05-0705pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0705pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','05','00','pm','06','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0805pm')" onmouseout="fnHide_Event('create_2026-05-0805pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0805pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','05','00','pm','06','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0905pm')" onmouseout="fnHide_Event('create_2026-05-0905pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0905pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','05','00','pm','06','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1005pm')" onmouseout="fnHide_Event('create_2026-05-1005pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1005pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','05','00','pm','06','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">06:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0406pm')" onmouseout="fnHide_Event('create_2026-05-0406pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0406pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','06','00','pm','07','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0506pm')" onmouseout="fnHide_Event('create_2026-05-0506pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0506pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','06','00','pm','07','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0606pm')" onmouseout="fnHide_Event('create_2026-05-0606pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0606pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','06','00','pm','07','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0706pm')" onmouseout="fnHide_Event('create_2026-05-0706pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0706pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','06','00','pm','07','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0806pm')" onmouseout="fnHide_Event('create_2026-05-0806pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0806pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','06','00','pm','07','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0906pm')" onmouseout="fnHide_Event('create_2026-05-0906pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0906pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','06','00','pm','07','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1006pm')" onmouseout="fnHide_Event('create_2026-05-1006pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1006pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','06','00','pm','07','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">07:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0407pm')" onmouseout="fnHide_Event('create_2026-05-0407pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0407pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','07','00','pm','08','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0507pm')" onmouseout="fnHide_Event('create_2026-05-0507pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0507pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','07','00','pm','08','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0607pm')" onmouseout="fnHide_Event('create_2026-05-0607pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0607pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','07','00','pm','08','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0707pm')" onmouseout="fnHide_Event('create_2026-05-0707pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0707pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','07','00','pm','08','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0807pm')" onmouseout="fnHide_Event('create_2026-05-0807pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0807pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','07','00','pm','08','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0907pm')" onmouseout="fnHide_Event('create_2026-05-0907pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0907pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','07','00','pm','08','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1007pm')" onmouseout="fnHide_Event('create_2026-05-1007pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1007pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','07','00','pm','08','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">08:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0408pm')" onmouseout="fnHide_Event('create_2026-05-0408pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0408pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','08','00','pm','09','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0508pm')" onmouseout="fnHide_Event('create_2026-05-0508pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0508pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','08','00','pm','09','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0608pm')" onmouseout="fnHide_Event('create_2026-05-0608pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0608pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','08','00','pm','09','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0708pm')" onmouseout="fnHide_Event('create_2026-05-0708pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0708pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','08','00','pm','09','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0808pm')" onmouseout="fnHide_Event('create_2026-05-0808pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0808pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','08','00','pm','09','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0908pm')" onmouseout="fnHide_Event('create_2026-05-0908pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0908pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','08','00','pm','09','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1008pm')" onmouseout="fnHide_Event('create_2026-05-1008pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1008pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','08','00','pm','09','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">09:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0409pm')" onmouseout="fnHide_Event('create_2026-05-0409pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0409pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','09','00','pm','10','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0509pm')" onmouseout="fnHide_Event('create_2026-05-0509pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0509pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','09','00','pm','10','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0609pm')" onmouseout="fnHide_Event('create_2026-05-0609pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0609pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','09','00','pm','10','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0709pm')" onmouseout="fnHide_Event('create_2026-05-0709pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0709pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','09','00','pm','10','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0809pm')" onmouseout="fnHide_Event('create_2026-05-0809pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0809pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','09','00','pm','10','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0909pm')" onmouseout="fnHide_Event('create_2026-05-0909pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0909pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','09','00','pm','10','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1009pm')" onmouseout="fnHide_Event('create_2026-05-1009pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1009pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','09','00','pm','10','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">10:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0410pm')" onmouseout="fnHide_Event('create_2026-05-0410pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0410pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','10','00','pm','11','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0510pm')" onmouseout="fnHide_Event('create_2026-05-0510pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0510pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','10','00','pm','11','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0610pm')" onmouseout="fnHide_Event('create_2026-05-0610pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0610pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','10','00','pm','11','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0710pm')" onmouseout="fnHide_Event('create_2026-05-0710pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0710pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','10','00','pm','11','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0810pm')" onmouseout="fnHide_Event('create_2026-05-0810pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0810pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','10','00','pm','11','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0910pm')" onmouseout="fnHide_Event('create_2026-05-0910pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0910pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','10','00','pm','11','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1010pm')" onmouseout="fnHide_Event('create_2026-05-1010pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1010pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','10','00','pm','11','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr><tr><td style="border-top: 1px solid rgb(239, 239, 239); background-color: rgb(234, 234, 234); height: 40px;" valign="top" width="12%">11:00PM</td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0411pm')" onmouseout="fnHide_Event('create_2026-05-0411pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0411pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-04','2026-05-04','11','00','pm','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0511pm')" onmouseout="fnHide_Event('create_2026-05-0511pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0511pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-05','2026-05-05','11','00','pm','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0611pm')" onmouseout="fnHide_Event('create_2026-05-0611pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0611pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-06','2026-05-06','11','00','pm','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0711pm')" onmouseout="fnHide_Event('create_2026-05-0711pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0711pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-07','2026-05-07','11','00','pm','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0811pm')" onmouseout="fnHide_Event('create_2026-05-0811pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0811pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-08','2026-05-08','11','00','pm','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-0911pm')" onmouseout="fnHide_Event('create_2026-05-0911pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-0911pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-09','2026-05-09','11','00','pm','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td><td class="cellNormal" onmouseover="cal_show('create_2026-05-1011pm')" onmouseout="fnHide_Event('create_2026-05-1011pm')" style="height: 40px;" bgcolor="white" valign="top" width="12%" align="right" vlign="top"><div id="create_2026-05-1011pm" style="visibility: hidden;"><img onclick="fnvshobj(this,'addEvent'); gshow('addEvent','Call','2026-05-10','2026-05-10','11','00','pm','12','00','pm','hourview','event')" src="themes/images/cal_add.gif" border="0"></div></td></tr></tbody></table><br></div>
+		</div><br></td></tr></tbody></table></td></tr></tbody></table>
+		</td></tr></tbody></table>
+		</td></tr></tbody></table>
+		</td></tr></tbody></table>
+		</div>
+		</td>
+	        <td valign="top"><img src="themes/softed/images/showPanelTopRight.gif"></td>
+		</tr>
+		   </tbody></table>
+	<br><!-- stopscrmprint --><style>
+		.bggray
+		{
+			background-color: #dfdfdf;
+		}
+	.bgwhite
+	{
+		background-color: #FFFFFF;
+	}
+	.copy
+	{
+		font-size:9px;
+		font-family: Verdana, Arial, Helvetica, Sans-serif;
+	}
+	</style>
+		<script language="javascript">
+		function LogOut(e)
+		{
+			var nav4 = window.Event ? true : false;
+			var iX,iY;
+			if (nav4)
+			{
+				iX = e.pageX;
+				iY = e.pageY;
+			}
+			else
+			{
+				iX = event.clientX + document.body.scrollLeft;
+				iY = event.clientY + document.body.scrollTop;
+
+			}
+			if (iX <= 30 && iY < 0 )
+			{
+				w=window.open("index.php?action=Logout&module=Users");
+				w.close();
+			}
+		}
+	//window.onunload=LogOut
+	</script>
+		<script language="JavaScript" type="text/javascript" src="include/js/popup.js"></script><br><br><br><table border="0" cellspacing="0" cellpadding="5" width="100%" class="settingsSelectedUI"><tbody><tr><td class="small" align="left"><span style="color: rgb(153, 153, 153);">Powered by vtiger CRM <span id="_vtiger_product_version_">5.4.0</span></span></td><td class="small" align="right"><span>© 2004-2026 <a href="http://www.vtiger.com" target="_blank">vtiger.com</a> | <a href="javascript:mypopup()">Read License</a> | <a href="http://www.vtiger.com/products/crm/privacy_policy.html" target="_blank">Privacy Policy</a></span> </td></tr></tbody></table>		<script type="text/javascript">
+			var userDateFormat = "yyyy-mm-dd";
+			var default_charset = "UTF-8";
+			var userCurrencySeparator = ",";
+			var userDecimalSeparator = ".";
+		</script>
+<script type="text/javascript">if(typeof(ActivityReminderCallback) != 'undefined') window.setTimeout(function(){
+						ActivityReminderCallback();
+					},30000);</script><!--end body panes-->
+
+
+
+
+
+</body></html>

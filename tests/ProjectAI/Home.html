@@ -1,0 +1,2836 @@
+<html><head>
+	<title> Administrator - Home - vtiger CRM 5 - Commercial Open Source CRM</title>
+	<link rel="SHORTCUT ICON" href="themes/images/vtigercrm_icon.ico">
+	<style type="text/css">@import url("themes/softed/style.css?v=5.4.0");</style>
+	<link rel="stylesheet" type="text/css" media="all" href="jscalendar/calendar-win2k-cold-1.css">
+	<!-- ActivityReminder customization for callback -->
+
+	<style type="text/css">div.fixedLay1 { position:fixed; }</style>
+	<!--[if lte IE 6]>
+	<style type="text/css">div.fixedLay { position:absolute; }</style>
+	<![endif]-->
+	<style type="text/css">div.drop_mnu_user { position:fixed; }</style>
+	<!--[if lte IE 6]>
+	<style type="text/css">div.drop_mnu_user { position:absolute; }</style>
+	<![endif]-->
+
+	<!-- End -->
+</head>
+	<body leftmargin="0" topmargin="0" marginheight="0" marginwidth="0" class="small">
+	<a name="top"></a>
+	<!-- header -->
+	<!-- header-vtiger crm name & RSS -->
+	<script language="JavaScript" type="text/javascript" src="include/js/json.js"></script>
+	<script language="JavaScript" type="text/javascript" src="include/js/general.js?v=5.4.0"></script>
+	<!-- vtlib customization: Javascript hook -->
+	<script language="JavaScript" type="text/javascript" src="include/js/vtlib.js?v=5.4.0"></script>
+	<!-- END -->
+	<script language="JavaScript" type="text/javascript" id="_current_language_" src="include/js/en_us.lang.js?"></script>
+	<script language="JavaScript" type="text/javascript" src="include/js/QuickCreate.js"></script>
+	<script language="javascript" type="text/javascript" src="include/scriptaculous/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="include/js/menu.js?v=5.4.0"></script>
+	<script language="JavaScript" type="text/javascript" src="include/calculator/calc.js"></script>
+	<script language="JavaScript" type="text/javascript" src="modules/Calendar/script.js"></script>
+	<script language="javascript" type="text/javascript" src="include/scriptaculous/dom-drag.js"></script>
+	<script language="JavaScript" type="text/javascript" src="include/js/notificationPopup.js"></script>
+	<script type="text/javascript" src="jscalendar/calendar.js"></script>
+	<script type="text/javascript" src="jscalendar/calendar-setup.js"></script>
+	<script type="text/javascript" src="jscalendar/lang/calendar-en.js"></script>
+	<script type="text/javascript" src="include/jquery/jquery-1.6.2.min.js"></script>
+   	<script type="text/javascript">
+		jQuery.noConflict();
+	</script>
+    <!-- asterisk Integration -->
+    <!-- END -->
+
+	<!-- Custom Header Script -->
+		<script type="text/javascript" src="modules/ModTracker/ModTrackerCommon.js"></script>
+		<script type="text/javascript" src="modules/ModComments/ModCommentsCommon.js"></script>
+		<script type="text/javascript" src="modules/SMSNotifier/SMSNotifierCommon.js"></script>
+		<script type="text/javascript" src="modules/Tooltip/TooltipHeaderScript.js"></script>
+		<!-- END -->
+
+	    <img src="themes/softed/images/layerPopupBg.gif" style="display: none;">
+    
+<table border="0" cellspacing="0" cellpadding="0" width="100%" class="small">
+	<tbody><tr>
+		<td valign="top" align="left"><img src="test/logo/vtiger-crm-logo.gif" alt="vtiger-crm-logo.gif" title="vtiger-crm-logo.gif" border="0" style="width: 15em;height: 4.2em;"></td>
+		<td align="center" valign="bottom">
+			<div align="center" width="50%" border="3" style="padding:5px;">
+				<table border="0" cellspacing="0" cellpadding="0" id="search" align="center">
+			   		<tbody><tr>
+					<form name="UnifiedSearch" method="post" action="index.php" style="margin:0px" onsubmit="VtigerJS_DialogBox.block();"></form>
+						<td style="background-color:#ffffef;border:1px;border-color:black;vertical-align:middle;" nowrap="">
+							<input type="hidden" name="action" value="UnifiedSearch" style="margin:0px">
+							<input type="hidden" name="module" value="Home" style="margin:0px">
+							<input type="hidden" name="parenttab" value="My Home Page" style="margin:0px">
+							<input type="hidden" name="search_onlyin" value="--USESELECTED--" style="margin:0px">
+							<input type="text" name="query_string" value="Search..." class="searchBox" onfocus="this.value=''">
+						</td>
+                        <td align="right" style="background-color:#FFFFEF; vertical-align:middle;padding:5px;" onclick="UnifiedSearch_SelectModuleForm(this);">
+                                <a href="javascript:void(0);"><img src="themes/images/arrow_down_black.png" align="left" border="0"></a>
+                        </td>
+						<td style="background-color:#cccccc">
+							<input type="image" class="searchBtn" alt="Find" title="Find" width="70%;" height="70%" src="themes/images/searchicon.PNG" align="left" border="1" onsubmit="submit-form();">
+						</td>
+					
+		   			</tr>
+				</tbody></table>
+			</div>
+		</td>
+		<td class="small" nowrap="" align="right" style="padding-right:10px;">
+			<table border="0" cellspacing="0" cellpadding="0">
+			<tbody><tr>
+				<td valign="top" class="genHeaderSmall" style="padding-left:10px;padding-top:3px;">
+					<span class="userName"> Administrator</span>
+				</td>
+								<td class="small" onmouseover="fnDropDownUser(this,'ondemand_sub','~admin@gmail.com`');" onmouseout="fnHideDrop('ondemand_sub');" valign="bottom" nowrap="" style="padding-bottom: 1em;"><img src="themes/softed/images/user.PNG" border="0" style="padding: 0px;padding-left:5px"></td>
+																				<td onmouseout="fnHideDrop('usersettings');" onmouseover="fnDropDownUser(this,'usersettings');" valign="bottom" nowrap="" style="padding-bottom: 1em;" class="small"> <a> <img src="themes/softed/images/info.PNG" border="0" style="padding: 0px;padding-left:5px"></a></td>
+																																																																																																			<td valign="bottom" nowrap="" style="padding-bottom: 1em;" class="small" onmouseout="fnHideDrop('mainsettings');" onmouseover="fnDropDown(this,'mainsettings');"><img src="themes/softed/images/mainSettings.PNG" border="0" style="padding: 0px;padding-left:5px "></td>
+																		</tr>
+			</tbody></table>
+        </td>
+	</tr>
+</tbody></table>
+
+<div id="miniCal" style="width:300px; position:absolute; display:none; left:100px; top:100px; z-index:100000"></div>
+
+
+<!-- header - master tabs -->
+<table border="0" cellspacing="0" cellpadding="0" width="100%" class="hdrTabBg">
+<tbody><tr>
+			<td style="width:50px" class="tabSelected" align="center"><a href="index.php?module=Home&amp;action=index"><img src="themes/softed/images/Home.PNG" style="width:16px;height:16px;" border="0"></a></td>
+		<td class="small" nowrap="">
+		<table border="0" cellspacing="0" cellpadding="0">
+		<tbody><tr>
+			<td class="tabSeperator"><img src="themes/images/spacer.gif" width="2px" height="28px" align="right"></td>
+				                					                    						                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Calendar&amp;action=index">Calendar</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Leads&amp;action=index">Leads</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Accounts&amp;action=index">Organizations</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Contacts&amp;action=index">Contacts</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Potentials&amp;action=index">Opportunities</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Products&amp;action=index">Products</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Documents&amp;action=index">Documents</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Emails&amp;action=index">Email</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=HelpDesk&amp;action=index">Trouble Tickets</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																	                                                							<td class="tabUnSelected" align="center" nowrap=""><a href="index.php?module=Dashboard&amp;action=index">Dashboard</a></td>
+                            <td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+																																																					<td class="tabUnSelected" align="center" onmouseout="fnHide_Event('allMenu');" onmouseover="fnvshobjMore(this,'allMenu','');" nowrap=""><a href="javascript:;">More<img src="themes/softed/images/menuDnArrow.gif" border="0" style="padding-left:5px"></a></td>
+						<td class="tabSeperator"><img src="themes/images/spacer.gif"></td>
+													<td style="padding-left:10px" nowrap="">
+									<select class="small" id="qccombo" style="width:110px" onchange="QCreate(this);">
+						<option value="none">Quick Create...</option>
+													<option value="Accounts">New&nbsp;Organization</option>
+													<option value="Assets">New&nbsp;Asset</option>
+													<option value="Calendar">New&nbsp;To Do</option>
+													<option value="Campaigns">New&nbsp;Campaign</option>
+													<option value="ModComments">New&nbsp;Comment</option>
+													<option value="Contacts">New&nbsp;Contact</option>
+													<option value="Documents">New&nbsp;Document</option>
+													<option value="Events">New&nbsp;Event</option>
+													<option value="HelpDesk">New&nbsp;Ticket</option>
+													<option value="Leads">New&nbsp;Lead</option>
+													<option value="Potentials">New&nbsp;Opportunity</option>
+													<option value="PriceBooks">New&nbsp;PriceBook</option>
+													<option value="Products">New&nbsp;Product</option>
+													<option value="Project">New&nbsp;Project</option>
+													<option value="ProjectMilestone">New&nbsp;Project Milestone</option>
+													<option value="ProjectTask">New&nbsp;Project Task</option>
+													<option value="ServiceContracts">New&nbsp;Service Contract</option>
+													<option value="Services">New&nbsp;Service</option>
+													<option value="Vendors">New&nbsp;Vendor</option>
+											</select>
+								</td>
+			</tr>
+			</tbody></table>
+		</td>
+		<td align="right" style="padding-right:10px" nowrap="">
+		</td>
+	</tr>
+	</tbody></table>
+
+
+<div id="calculator_cont" style="position:absolute; z-index:10000"></div>
+	
+
+<div id="wclock" style="z-index: 10000001; left: 0px; top: 0px;" class="layerPopup">
+	<table class="mailClientBg" align="center" border="0" cellpadding="5" cellspacing="0" width="100%">
+	<tbody><tr style="cursor:move;">
+		<td style="text-align:left;" id="Handle"><b>World Clock</b></td>
+		<td align="right">
+			<a href="javascript:;">
+				<img src="themes/images/close.gif" border="0" onclick="fninvsh('wclock')" hspace="5" align="absmiddle">
+			</a>
+		</td>
+	</tr>
+	</tbody></table>
+	<table class="hdrNameBg" align="center" border="0" cellpadding="2" cellspacing="0" width="100%">
+	<tbody><tr>
+	<td nowrap="nowrap" colspan="2">
+	<div style="background-image: url(&quot;themes/images/clock_bg.gif&quot;); background-repeat: no-repeat; background-position: 4px 38px;" id="theClockLayer">
+<div id="theCities" class="citystyle" style="top: 7px; left: 5px;">
+<form action="" name="frmtimezone">
+<input name="PHPSESSID" value="162c0ab587f6c555aaaa30d681b61f7c" type="hidden">
+<select name="clockcity" size="1" class="importBox small" id="clockcity" style="width:125px;" onchange="lcl(this.selectedIndex,this.options[0].selected)">
+<option value="0" selected="selected">Local time</option>
+<option value="4.30">Afghanistan</option>
+<option value="1">Algeria</option>
+<option value="-3">Argentina</option>
+<option value="9.30">Australia - Adelaide</option>
+<option value="8">Australia - Perth</option>
+<option value="10">Australia - Sydney</option>
+<option value="1">Austria</option>
+<option value="3">Bahrain</option>
+<option value="6">Bangladesh</option>
+<option value="1">Belgium</option>
+<option value="-4">Bolivia</option>
+<option value="-5">Brazil - Andes</option>
+<option value="-3">Brazil - East</option>
+<option value="-4">Brazil - West</option>
+<option value="2">Bulgaria</option>
+<option value="6.30">Burma (Myanmar)</option>
+<option value="-5">Chile</option>
+<option value="-7">Canada - Calgary</option>
+<option value="-3.30">Canada - Newfoundland</option>
+<option value="-4">Canada - Nova Scotia</option>
+<option value="-5">Canada - Toronto</option>
+<option value="-8">Canada - Vancouver</option>
+<option value="-6">Canada - Winnipeg</option>
+<option value="8">China - Mainland</option>
+<option value="8">China - Taiwan</option>
+<option value="-5">Colombia</option>
+<option value="-5">Cuba</option>
+<option value="1">Denmark</option>
+<option value="-5">Ecuador</option>
+<option value="2">Egypt</option>
+<option value="12">Fiji</option>
+<option value="2">Finland</option>
+<option value="1">France</option>
+<option value="1">Germany</option>
+<option value="0">Ghana</option>
+<option value="2">Greece</option>
+<option value="-3">Greenland</option>
+<option value="1">Hungary</option>
+<option value="5.30">India</option>
+<option value="8">Indonesia - Bali, Borneo</option>
+<option value="9">Indonesia - Irian Jaya</option>
+<option value="7">Indonesia - Sumatra, Java</option>
+<option value="3.30">Iran</option>
+<option value="3">Iraq</option>
+<option value="2">Israel</option>
+<option value="1">Italy</option>
+<option value="-5">Jamaica</option>
+<option value="9">Japan</option>
+<option value="3">Kenya</option>
+<option value="9">Korea (North &amp; South)</option>
+<option value="3">Kuwait</option>
+<option value="1">Libya</option>
+<option value="8">Malaysia</option>
+<option value="5">Maldives</option>
+<option value="1">Mali</option>
+<option value="4">Mauritius</option>
+<option value="-6">Mexico</option>
+<option value="0">Morocco</option>
+<option value="5.45">Nepal</option>
+<option value="1">Netherlands</option>
+<option value="12">New Zealand</option>
+<option value="1">Nigeria</option>
+<option value="1">Norway</option>
+<option value="4">Oman</option>
+<option value="5">Pakistan</option>
+<option value="-5">Peru</option>
+<option value="8">Philippines</option>
+<option value="1">Poland</option>
+<option value="1">Portugal</option>
+<option value="3">Qatar</option>
+<option value="2">Romania</option>
+<option value="11">Russia - Kamchatka</option>
+<option value="3">Russia - Moscow</option>
+<option value="9">Russia - Vladivostok</option>
+<option value="4">Seychelles</option>
+<option value="3">Saudi Arabia</option>
+<option value="8">Singapore</option>
+<option value="2">South Africa</option>
+<option value="1">Spain</option>
+<option value="3">Syria</option>
+<option value="5.30">Sri Lanka</option>
+<option value="1">Sweden</option>
+<option value="1">Switzerland</option>
+<option value="7">Thailand</option>
+<option value="12">Tonga</option>
+<option value="2">Turkey</option>
+<option value="3">Ukraine</option>
+<option value="5">Uzbekistan</option>
+<option value="7">Vietnam</option>
+<option value="4">UAE</option>
+<option value="0">UK</option>
+<option value="-9">USA - Alaska</option>
+<option value="-9">USA - Arizona</option>
+<option value="-6">USA - Central</option>
+<option value="-5">USA - Eastern</option>
+<option value="-10">USA - Hawaii</option>
+<option value="-5">USA - Indiana East</option>
+<option value="-7">USA - Mountain</option>
+<option value="-8">USA - Pacific</option>
+<option value="3">Yemen</option>
+<option value="1">Yugoslavia</option>
+<option value="2">Zambia</option>
+<option value="2">Zimbabwe</option>
+</select>
+</form>
+</div>
+<script type="text/javascript">
+        var theme = "softed";
+</script>
+<script type="text/javascript" src="include/js/clock.js"></script><div id="theDate" class="datestyle" style="color: rgb(0, 0, 0); top: 142px; left: 0px;">May 5, 2026 4:07 PM</div><div id="amOrPm" class="ampmstyle" style="color: rgb(153, 153, 153); top: 87px; left: 52px;">PM</div><div id="theFace0" class="facestyle" style="color: rgb(0, 0, 0); top: 81px; left: 96px;">3</div><div id="theFace1" class="facestyle" style="color: rgb(0, 0, 0); top: 102px; left: 90.3731px;">4</div><div id="theFace2" class="facestyle" style="color: rgb(0, 0, 0); top: 117.373px; left: 75px;">5</div><div id="theFace3" class="facestyle" style="color: rgb(0, 0, 0); top: 123px; left: 54px;">6</div><div id="theFace4" class="facestyle" style="color: rgb(0, 0, 0); top: 117.373px; left: 33px;">7</div><div id="theFace5" class="facestyle" style="color: rgb(0, 0, 0); top: 102px; left: 17.6269px;">8</div><div id="theFace6" class="facestyle" style="color: rgb(0, 0, 0); top: 81px; left: 12px;">9</div><div id="theFace7" class="facestyle" style="color: rgb(0, 0, 0); top: 60px; left: 17.6269px;">10</div><div id="theFace8" class="facestyle" style="color: rgb(0, 0, 0); top: 44.6269px; left: 33px;">11</div><div id="theFace9" class="facestyle" style="color: rgb(0, 0, 0); top: 39px; left: 54px;">12</div><div id="theFace10" class="facestyle" style="color: rgb(0, 0, 0); top: 44.6269px; left: 75px;">1</div><div id="theFace11" class="facestyle" style="color: rgb(0, 0, 0); top: 60px; left: 90.3731px;">2</div><div id="H0" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 87px; left: 60px;"></div><div id="H1" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 90.8636px; left: 65.8372px;"></div><div id="H2" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 94.7271px; left: 71.6744px;"></div><div id="H3" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 98.5907px; left: 77.5116px;"></div><div id="M0" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 87px; left: 60px;"></div><div id="M1" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 81.798px; left: 64.6839px;"></div><div id="M2" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 76.596px; left: 69.3678px;"></div><div id="M3" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 71.394px; left: 74.0517px;"></div><div id="M4" class="handsanddotsstyle" style="background-color: rgb(0, 0, 0); top: 66.1919px; left: 78.7357px;"></div><div id="S0" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 87px; left: 60px;"></div><div id="S1" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 81.798px; left: 64.6839px;"></div><div id="S2" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 76.596px; left: 69.3678px;"></div><div id="S3" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 71.394px; left: 74.0517px;"></div><div id="S4" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 66.1919px; left: 78.7357px;"></div><div id="S5" class="handsanddotsstyle" style="background-color: rgb(255, 0, 0); top: 60.9899px; left: 83.4196px;"></div>
+
+<div id="theFace0" class="facestyle" style="color: rgb(0, 0, 0); top: 81px; left: 96px;">3</div>
+<div id="theFace1" class="facestyle" style="color: rgb(0, 0, 0); top: 102px; left: 90.3731px;">4</div>
+<div id="theFace2" class="facestyle" style="color: rgb(0, 0, 0); top: 117.373px; left: 75px;">5</div>
+<div id="theFace3" class="facestyle" style="color: rgb(0, 0, 0); top: 123px; left: 54px;">6</div>
+<div id="theFace4" class="facestyle" style="color: rgb(0, 0, 0); top: 117.373px; left: 33px;">7</div>
+<div id="theFace5" class="facestyle" style="color: rgb(0, 0, 0); top: 102px; left: 17.6269px;">8</div>
+<div id="theFace6" class="facestyle" style="color: rgb(0, 0, 0); top: 81px; left: 12px;">9</div>
+<div id="theFace7" class="facestyle" style="color: rgb(0, 0, 0); top: 60px; left: 17.6269px;">10</div>
+<div id="theFace8" class="facestyle" style="color: rgb(0, 0, 0); top: 44.6269px; left: 33px;">11</div>
+<div id="theFace9" class="facestyle" style="color: rgb(0, 0, 0); top: 39px; left: 54px;">12</div>
+<div id="theFace10" class="facestyle" style="color: rgb(0, 0, 0); top: 44.6269px; left: 75px;">1</div>
+<div id="theFace11" class="facestyle" style="color: rgb(0, 0, 0); top: 60px; left: 90.3731px;">2</div>
+</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<script>
+	var theHandle = document.getElementById("Handle");
+	var theRoot   = document.getElementById("wclock");
+	Drag.init(theHandle, theRoot);
+</script>
+
+
+<div id="qcform" style="position:absolute;width:700px;top:80px;left:450px;z-index:90000;"></div>
+
+<!-- Unified Search module selection feature -->
+<div id="UnifiedSearch_moduleformwrapper" style="position:absolute;width:417px;z-index:100002;display:none;"></div>
+<script type="text/javascript">
+
+function UnifiedSearch_SelectModuleForm(obj) {
+	if($('UnifiedSearch_moduleform')) {
+		// If we have loaded the form already.
+		UnifiedSearch_SelectModuleFormCallback(obj);
+	} else {
+		$('status').show();
+		new Ajax.Request(
+		'index.php',
+		{queue: {position: 'end', scope: 'command'},
+			method: 'post',
+			postBody: 'module=Home&action=HomeAjax&file=UnifiedSearchModules&ajax=true',
+			onComplete: function(response) {
+				$('status').hide();
+				$('UnifiedSearch_moduleformwrapper').innerHTML = response.responseText;
+				UnifiedSearch_SelectModuleFormCallback(obj);
+			}
+		});
+	}
+}
+function UnifiedSearch_SelectModuleFormCallback(obj) {
+	fnvshobjsearch(obj, 'UnifiedSearch_moduleformwrapper');
+}
+function UnifiedSearch_SelectModuleToggle(flag) {
+	Form.getElements($('UnifiedSearch_moduleform')).each(
+		function(element) {
+			if(element.type == 'checkbox') {
+				element.checked = flag;
+			}
+		}
+	);
+}
+function UnifiedSearch_SelectModuleCancel() {
+	$('UnifiedSearch_moduleformwrapper').hide();
+}
+function UnifiedSearch_SelectModuleSave() {
+	var UnifiedSearch_form = document.forms.UnifiedSearch;
+	UnifiedSearch_form.search_onlyin.value = Form.serialize($('UnifiedSearch_moduleform')).replace(/search_onlyin=/g, '').replace(/&/g,',');
+	UnifiedSearch_SelectModuleCancel();
+}
+
+
+</script>
+<!-- End -->
+
+<script>
+var gVTModule = 'Home';
+var gVTTheme  = 'softed';
+function fetch_clock()
+{
+	new Ajax.Request(
+		'index.php',
+		{queue: {position: 'end', scope: 'command'},
+			method: 'post',
+			postBody: 'module=Utilities&action=UtilitiesAjax&file=Clock',
+			onComplete: function(response)
+				    {
+					$("clock_cont").innerHTML=response.responseText;
+					execJS($('clock_cont'));
+				    }
+		}
+	);
+
+}
+
+function fetch_calc()
+{
+	new Ajax.Request(
+		'index.php',
+		{queue: {position: 'end', scope: 'command'},
+			method: 'post',
+			postBody: 'module=Utilities&action=UtilitiesAjax&file=Calculator',
+			onComplete: function(response)
+					{
+						$("calculator_cont").innerHTML=response.responseText;
+						execJS($('calculator_cont'));
+					}
+		}
+	);
+}
+</script>
+
+<script type="text/javascript">
+
+function QCreate(qcoptions){
+	var module = qcoptions.options[qcoptions.options.selectedIndex].value;
+	if(module != 'none'){
+		$("status").style.display="inline";
+		if(module == 'Events'){
+			module = 'Calendar';
+			var urlstr = '&activity_mode=Events';
+		}else if(module == 'Calendar'){
+			module = 'Calendar';
+			var urlstr = '&activity_mode=Task';
+		}else{
+			var urlstr = '';
+		}
+		new Ajax.Request(
+			'index.php',
+				{queue: {position: 'end', scope: 'command'},
+				method: 'post',
+				postBody: 'module='+module+'&action='+module+'Ajax&file=QuickCreate'+urlstr,
+				onComplete: function(response){
+					$("status").style.display="none";
+					$("qcform").style.display="inline";
+					$("qcform").innerHTML = response.responseText;
+					// Evaluate all the script tags in the response text.
+					var scriptTags = $("qcform").getElementsByTagName("script");
+					for(var i = 0; i< scriptTags.length; i++){
+						var scriptTag = scriptTags[i];
+						eval(scriptTag.innerHTML);
+					}
+                    eval($("qcform"));
+                    posLay(qcoptions, "qcform");
+				}
+			}
+		);
+	}else{
+		hide('qcform');
+	}
+}
+
+function getFormValidate(divValidate)
+{
+  var st = document.getElementById('qcvalidate');
+  eval(st.innerHTML);
+  for (var i=0; i<qcfieldname.length; i++) {
+		var curr_fieldname = qcfieldname[i];
+		if(window.document.QcEditView[curr_fieldname] != null)
+		{
+			var type=qcfielddatatype[i].split("~")
+			var input_type = window.document.QcEditView[curr_fieldname].type;
+			if (type[1]=="M") {
+					if (!qcemptyCheck(curr_fieldname,qcfieldlabel[i],input_type))
+						return false
+				}
+			switch (type[0]) {
+				case "O"  : break;
+				case "V"  : break;
+				case "C"  : break;
+				case "DT" :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if (type[1]=="M")
+							if (!qcemptyCheck(type[2],qcfieldlabel[i],getObj(type[2]).type))
+								return false
+						if(typeof(type[3])=="undefined") var currdatechk="OTH"
+						else var currdatechk=type[3]
+
+						if (!qcdateTimeValidate(curr_fieldname,type[2],qcfieldlabel[i],currdatechk))
+							return false
+						if (type[4]) {
+							if (!dateTimeComparison(curr_fieldname,type[2],qcfieldlabel[i],type[5],type[6],type[4]))
+								return false
+
+						}
+					}
+				break;
+				case "D"  :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if(typeof(type[2])=="undefined") var currdatechk="OTH"
+						else var currdatechk=type[2]
+
+							if (!qcdateValidate(curr_fieldname,qcfieldlabel[i],currdatechk))
+								return false
+									if (type[3]) {
+										if (!qcdateComparison(curr_fieldname,qcfieldlabel[i],type[4],type[5],type[3]))
+											return false
+									}
+					}
+				break;
+				case "T"  :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if(typeof(type[2])=="undefined") var currtimechk="OTH"
+						else var currtimechk=type[2]
+
+							if (!timeValidate(curr_fieldname,qcfieldlabel[i],currtimechk))
+								return false
+									if (type[3]) {
+										if (!timeComparison(curr_fieldname,qcfieldlabel[i],type[4],type[5],type[3]))
+											return false
+									}
+					}
+				break;
+				case "I"  :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if (window.document.QcEditView[curr_fieldname].value.length!=0)
+						{
+							if (!qcintValidate(curr_fieldname,qcfieldlabel[i]))
+								return false
+							if (type[2]) {
+								if (!qcnumConstComp(curr_fieldname,qcfieldlabel[i],type[2],type[3]))
+									return false
+							}
+						}
+					}
+				break;
+				case "N"  :
+					case "NN" :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if (window.document.QcEditView[curr_fieldname].value.length!=0)
+						{
+							if (typeof(type[2])=="undefined") var numformat="any"
+							else var numformat=type[2]
+
+								if (type[0]=="NN") {
+
+									if (!numValidate(curr_fieldname,qcfieldlabel[i],numformat,true))
+										return false
+								} else {
+									if (!numValidate(curr_fieldname,qcfieldlabel[i],numformat))
+										return false
+								}
+							if (type[3]) {
+								if (!numConstComp(curr_fieldname,qcfieldlabel[i],type[3],type[4]))
+									return false
+							}
+						}
+					}
+				break;
+				case "E"  :
+					if (window.document.QcEditView[curr_fieldname] != null && window.document.QcEditView[curr_fieldname].value.replace(/^\s+/g, '').replace(/\s+$/g, '').length!=0)
+					{
+						if (window.document.QcEditView[curr_fieldname].value.length!=0)
+						{
+							var etype = "EMAIL"
+								if (!qcpatternValidate(curr_fieldname,qcfieldlabel[i],etype))
+									return false
+						}
+					}
+				break;
+			}
+		}
+	}
+       //added to check Start Date & Time,if Activity Status is Planned.//start
+        for (var j=0; j<qcfieldname.length; j++)
+		{
+			curr_fieldname = qcfieldname[j];
+			if(window.document.QcEditView[curr_fieldname] != null)
+			{
+				if(qcfieldname[j] == "date_start")
+				{
+					var datelabel = qcfieldlabel[j]
+						var datefield = qcfieldname[j]
+						var startdatevalue = window.document.QcEditView[datefield].value.replace(/^\s+/g, '').replace(/\s+$/g, '')
+				}
+				if(qcfieldname[j] == "time_start")
+				{
+					var timelabel = qcfieldlabel[j]
+						var timefield = qcfieldname[j]
+						var timeval=window.document.QcEditView[timefield].value.replace(/^\s+/g, '').replace(/\s+$/g, '')
+				}
+				if(qcfieldname[j] == "eventstatus" || qcfieldname[j] == "taskstatus")
+				{
+					var statusvalue = window.document.QcEditView[curr_fieldname].options[window.document.QcEditView[curr_fieldname].selectedIndex].value.replace(/^\s+/g, '').replace(/\s+$/g, '')
+					var statuslabel = qcfieldlabel[j++]
+				}
+			}
+		}
+	if(statusvalue == "Planned")
+        {
+               var dateelements=splitDateVal(startdatevalue)
+	       var hourval=parseInt(timeval.substring(0,timeval.indexOf(":")))
+               var minval=parseInt(timeval.substring(timeval.indexOf(":")+1,timeval.length))
+               var dd=dateelements[0]
+               var mm=dateelements[1]
+               var yyyy=dateelements[2]
+
+               var chkdate=new Date()
+               chkdate.setYear(yyyy)
+               chkdate.setMonth(mm-1)
+               chkdate.setDate(dd)
+	       chkdate.setMinutes(minval)
+               chkdate.setHours(hourval)
+		if(!comparestartdate(chkdate)) return false;
+
+
+	 }//end
+	return true;
+}
+</script>
+
+
+<div id="allMenu" onmouseout="fnHide_Event('allMenu');" onmouseover="fnvshNrm('allMenu');" style="z-index: 2147483647;visibility:hidden;display:block;overflow-x:auto;">
+	<table border="0" cellpadding="0" cellspacing="0" class="allMnuTable" padding="0" style="width:20px;">
+	<tbody><tr>
+                                            	                                                                        <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Tools</a></th></tr>
+                                    			        			<tr><td><a id="more" name="SMSNotifier" href="index.php?module=SMSNotifier&amp;action=index" class="drop_downnew">SMSNotifier</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Our Sites" href="index.php?module=Portal&amp;action=index" class="drop_downnew">Our Sites</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Integration" href="index.php?module=Integration&amp;action=index" class="drop_downnew">Integration</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Mail Manager" href="index.php?module=MailManager&amp;action=index" class="drop_downnew">Mail Manager</a></td></tr>
+                                    			        			<tr><td><a id="more" name="PBX Manager" href="index.php?module=PBXManager&amp;action=index" class="drop_downnew">PBX Manager</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Comments" href="index.php?module=ModComments&amp;action=index" class="drop_downnew">Comments</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Recycle Bin" href="index.php?module=RecycleBin&amp;action=index" class="drop_downnew">Recycle Bin</a></td></tr>
+                                    			        			<tr><td><a id="more" name="RSS" href="index.php?module=Rss&amp;action=index" class="drop_downnew">RSS</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Analytics</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Reports" href="index.php?module=Reports&amp;action=index" class="drop_downnew">Reports</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Marketing</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Campaigns" href="index.php?module=Campaigns&amp;action=index" class="drop_downnew">Campaigns</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Support</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Service Contracts" href="index.php?module=ServiceContracts&amp;action=index" class="drop_downnew">Service Contracts</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Project Milestones" href="index.php?module=ProjectMilestone&amp;action=index" class="drop_downnew">Project Milestones</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Project Tasks" href="index.php?module=ProjectTask&amp;action=index" class="drop_downnew">Project Tasks</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Projects" href="index.php?module=Project&amp;action=index" class="drop_downnew">Projects</a></td></tr>
+                                    			        			<tr><td><a id="more" name="FAQ" href="index.php?module=Faq&amp;action=index" class="drop_downnew">FAQ</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Inventory</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Services" href="index.php?module=Services&amp;action=index" class="drop_downnew">Services</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Assets" href="index.php?module=Assets&amp;action=index" class="drop_downnew">Assets</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Purchase Order" href="index.php?module=PurchaseOrder&amp;action=index" class="drop_downnew">Purchase Order</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Price Books" href="index.php?module=PriceBooks&amp;action=index" class="drop_downnew">Price Books</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Vendors" href="index.php?module=Vendors&amp;action=index" class="drop_downnew">Vendors</a></td></tr>
+                                                        </tbody></table></td>
+                                                    <td valign="top"><table stye="width:20px;">
+                            <tbody><tr><th><a class="drop_downnew_parent"> Sales</a></th></tr>
+                                    			        			<tr><td><a id="more" name="Invoice" href="index.php?module=Invoice&amp;action=index" class="drop_downnew">Invoice</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Sales Order" href="index.php?module=SalesOrder&amp;action=index" class="drop_downnew">Sales Order</a></td></tr>
+                                    			        			<tr><td><a id="more" name="Quotes" href="index.php?module=Quotes&amp;action=index" class="drop_downnew">Quotes</a></td></tr>
+                                                        </tbody></table></td>
+                                                   		</tr>
+        </tbody></table>
+</div>
+
+<div id="status" style="position:absolute;display:none;left:850px;top:95px;height:27px;white-space:nowrap;"><img src="themes/softed/images/status.gif"></div>
+<script>
+function openwin()
+{
+            window.open("index.php?module=Users&action=about_us","aboutwin","height=520,width=515,top=200,left=300")
+}
+
+</script>
+
+
+<div id="tracker" style="display: none; position: absolute; z-index: 100000001; left: 0px; top: 0px;" class="layerPopup">
+
+	<table border="0" cellpadding="5" cellspacing="0" width="200">
+	<tbody><tr style="cursor:move;">
+		<td colspan="2" class="mailClientBg small" id="Track_Handle"><strong>Last Viewed</strong></td>
+		<td align="right" style="padding:5px;" class="mailClientBg small">
+		<a href="javascript:;"><img src="themes/images/close.gif" border="0" onclick="fninvsh('tracker')" hspace="5" align="absmiddle"></a>
+		</td></tr>
+	</tbody></table>
+	<table border="0" cellpadding="5" cellspacing="0" width="200" class="hdrNameBg">
+		<tbody><tr>
+		<td class="trackerListBullet small" align="center" width="12">1</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=447&amp;parenttab=My Home Page">tekypyramid_372</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		<tr>
+		<td class="trackerListBullet small" align="center" width="12">2</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=446&amp;parenttab=My Home Page">tekypyramid_218</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		<tr>
+		<td class="trackerListBullet small" align="center" width="12">3</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=445&amp;parenttab=My Home Page">tekypyramid_544</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		<tr>
+		<td class="trackerListBullet small" align="center" width="12">4</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=444&amp;parenttab=My Home Page">tekypyramid_104</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		<tr>
+		<td class="trackerListBullet small" align="center" width="12">5</td>
+		<td class="trackerList small"> <a href="index.php?module=Accounts&amp;action=DetailView&amp;record=443&amp;parenttab=My Home Page">tekypyramid_1776336093030</a> </td><td class="trackerList small">&nbsp;</td></tr>
+		</tbody></table>
+</div>
+
+<script>
+	var THandle = document.getElementById("Track_Handle");
+	var TRoot   = document.getElementById("tracker");
+	Drag.init(THandle, TRoot);
+</script>
+
+<!--for admin users-->
+<div class="drop_mnu_user" id="ondemand_sub" onmouseout="fnHideDrop('ondemand_sub')" onmouseover="fnShowDrop('ondemand_sub')">
+	<table border="0" cellpadding="0" cellspacing="0">
+		<tbody><tr><td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""> <a id="_my_preferences_" href="index.php?module=Users&amp;action=DetailView&amp;record=1&amp;modechk=prefview" class="drop_down_usersettings">My Preferences</a></td></tr>
+		<tr><td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""> <a href="index.php?module=Users&amp;action=Logout" class="drop_down_usersettings">Sign Out</a> </td></tr>
+	</tbody></table>
+</div>
+<div id="usersettings" class="drop_mnu_user" onmouseout="fnHideDrop('usersettings');" onmouseover="fnvshNrm('usersettings');" style="width:110px;left:1226px;">
+	<table border="0" width="100%" cellpadding="0" cellspacing="0">
+        <tbody><tr>
+			<td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""> <a href="http://wiki.vtiger.com/index.php/Main_Page" target="_blank" class="drop_down_usersettings">Help</a> </td>
+        </tr>
+        <tr>
+			<td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""> <a href="javascript:void(0);" onclick="vtiger_feedback();" class="drop_down_usersettings">Feedback</a></td>
+        </tr>
+	</tbody></table>
+</div>
+<div id="mainsettings" class="drop_mnu_user" onmouseout="fnHideDrop('mainsettings');" onmouseover="fnvshNrm('mainsettings');" style="width:110px;left:1226px;">
+	<table border="0" width="100%" cellpadding="0" cellspacing="0">
+        				        				        				        				        				        				        				        								<tbody><tr><td style="padding-left:0px;padding-right:10px font-weight:bold" nowrap=""><a href="index.php?module=Settings&amp;action=index&amp;parenttab=" class="drop_down_usersettings">CRM Settings</a></td></tr>
+                                                </tbody></table>
+</div>
+<!-- vtiger Feedback -->
+<script type="text/javascript">
+
+function vtiger_feedback() {
+	window.open("http://vtiger.com/products/crm/feedback.php?uid=18dd0af61473f22f62f35cc87de4f362&version=5.4.0&email=admin@gmail.com","feedbackwin","height=300,width=515,top=200,left=300")
+}
+
+</script>
+<script type="text/javascript">
+
+function vtiger_news(obj) {
+	$('status').style.display = 'inline';
+	new Ajax.Request(
+		'index.php',
+		{queue: {position: 'end', scope: 'command'},
+			method: 'post',
+			postBody: 'module=Home&action=HomeAjax&file=HomeNews',
+			onComplete: function(response) {
+				$("vtigerNewsPopupLay").innerHTML=response.responseText;
+				fnvshobj(obj, 'vtigerNewsPopupLay');
+				$('status').style.display = 'none';
+			}
+		}
+	);
+
+}
+
+</script>
+<div class="lvtCol fixedLay1" id="vtigerNewsPopupLay" style="display: none; height: 250px; bottom: 2px; padding: 2px; z-index: 12; font-weight: normal;" align="left">
+</div>
+<!-- END -->
+
+<!-- ActivityReminder Customization for callback -->
+<div class="lvtCol fixedLay1" id="ActivityRemindercallback" style="border: 0px; right: 0px; bottom: 2px; display: block; padding: 2px; z-index: 10; font-weight: normal;" align="left">
+</div>
+<!-- End -->
+
+<!-- divs for asterisk integration -->
+<div class="lvtCol fixedLay1" id="notificationDiv" style="float: right;  padding-right: 5px; overflow: hidden; border-style: solid; right: 0px; border-color: rgb(141, 141, 141); bottom: 0px; display: none; padding: 2px; z-index: 10; font-weight: normal;" align="left">
+</div>
+
+<div id="OutgoingCall" style="display: none;position: absolute;z-index:200;" class="layerPopup">
+	<table border="0" cellpadding="5" cellspacing="0" width="100%">
+		<tbody><tr style="cursor:move;">
+			<td class="mailClientBg small" id="outgoing_handle">
+				<b>Outgoing Call</b>
+			</td>
+		</tr>
+	</tbody></table>
+	<table border="0" cellpadding="0" cellspacing="0" width="100%" class="hdrNameBg">
+		
+		<tbody><tr><td style="padding:10px;" colspan="2">
+			Pick up the extensions receiver to dial the number
+		</td></tr>
+	</tbody></table>
+</div>
+<!-- divs for asterisk integration :: end--><!-- startscrmprint -->
+<div class="hide_tab" id="editRowmodrss_" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_" value="/">
+<script language="javascript" type="text/javascript" src="modules/Home/Homestuff.js"></script>
+<script language="javascript" type="text/javascript" src="include/scriptaculous/prototype.js"></script>
+<script language="javascript" type="text/javascript" src="include/scriptaculous/scriptaculous.js"></script><script type="text/javascript" src="http://localhost:8888/include/scriptaculous/builder.js"></script><script type="text/javascript" src="http://localhost:8888/include/scriptaculous/effects.js"></script><script type="text/javascript" src="http://localhost:8888/include/scriptaculous/dragdrop.js"></script><script type="text/javascript" src="http://localhost:8888/include/scriptaculous/controls.js"></script><script type="text/javascript" src="http://localhost:8888/include/scriptaculous/slider.js"></script>
+<script language="javascript" type="text/javascript" src="include/scriptaculous/unittest.js"></script>
+<script language="javascript" type="text/javascript" src="include/js/notebook.js"></script>
+
+<input id="homeLayout" type="hidden" value="4">
+
+
+<table border="0" cellspacing="0" cellpadding="5" width="50%" class="small homePageButtons">
+<tbody><tr style="cursor: pointer;">
+	<td style="padding-left:10px;padding-right:50px" width="10%" class="moduleName" nowrap="">
+		<a class="hdrLink" href="index.php?action=index&amp;module=Home">
+			Home
+		</a>
+	</td>
+	<td class="sep1">
+		&nbsp;
+	</td>
+
+	<td align="left">
+		<img width="27" height="27" onclick="fnAddWindow(this,&quot;addWidgetDropDown&quot;);" onmouseout="fnRemoveWindow();" src="themes/softed/images/btnL3Add.gif" border="0" title="" alt""="" style="cursor:pointer;">
+	</td>
+
+	<td>
+		<img width="27" height="27" src="themes/softed/images/btnL3Calendar.gif" alt="Open Calendar..." title="Open Calendar..." border="0" onclick="fnvshobj(this,&quot;miniCal&quot;);getMiniCal();">
+	</td>
+	<td>
+		<img width="27" height="27" src="themes/softed/images/btnL3Clock.gif" alt="Show World Clock..." title="Show World Clock..." border="0" onclick="fnvshobj(this,'wclock');">
+	</td>
+	<td>
+		<img width="27" height="27" src="themes/softed/images/btnL3Calc.gif" alt="Open Calculator..." title="Open Calculator..." border="0" onclick="fnvshobj(this,'calculator_cont');fetch_calc();">
+	</td>
+	<td>
+		<img width="27" height="27" src="themes/softed/images/tbarChat.gif" alt="Chat..." title="Chat..." border="0" onclick="return window.open(&quot;index.php?module=Home&amp;action=vtchat&quot;,&quot;Chat&quot;,&quot;width=600,height=450,resizable=1,scrollbars=1&quot;);">
+	</td>
+	<td>
+		<img width="27" height="27" src="themes/softed/images/btnL3Tracker.gif" alt="Last Viewed" title="Last Viewed" border="0" onclick="fnvshobj(this,'tracker');">
+	</td>
+
+	
+	
+	<td align="left">
+		<img width="27" height="27" onclick="showOptions(&quot;changeLayoutDiv&quot;);" src="themes/images/orgshar.gif" border="0" title="Change layout" alt"change="" layout"="" style="cursor:pointer;">
+	</td>
+
+	<td width="100%" align="center">
+		<div id="vtbusy_info" style="display: none;">
+			<img src="themes/softed/images/status.gif" border="0">
+		</div>
+	</td>
+</tr>
+</tbody></table>
+
+<form name="Homestuff" id="formStuff" style="display: inline;">
+	<input type="hidden" name="action" value="homestuff">
+	<input type="hidden" name="module" value="Home">
+	<div id="addWidgetDropDown" style="background-color: #fff; display:none;" onmouseover="fnShowWindow()" onmouseout="fnRemoveWindow()">
+		<ul class="widgetDropDownList">
+		<li>
+			<a href="javascript:;" class="drop_down" id="addmodule">
+				Module
+			</a>
+		</li>
+		<li>
+			<a href="javascript:;" class="drop_down" id="addrss">
+				RSS
+			</a>
+		</li>
+	
+		<li>
+			<a href="javascript:;" class="drop_down" id="adddash">
+				Dashboard
+			</a>
+		</li>
+		<li>
+			<a href="javascript:;" class="drop_down" id="addNotebook">
+				Notebook
+			</a>
+               </li>
+
+		<li>
+			<a href="javascript:;" class="drop_down" id="addReportCharts">
+				ReportCharts
+			</a>
+		</li>
+        <li>
+			<a href="javascript:;" class="drop_down" id="defaultwidget">
+				Default Widgets
+			</a>
+		</li>
+			</ul></div>
+
+		<div id="addWidgetsDiv" class="layerPopup" style="z-index:2000; display:none; width:400px;">
+		<input type="hidden" name="stufftype" id="stufftype_id">
+		<table width="100%" border="0" cellpadding="5" cellspacing="0" class="layerHeadingULine">
+		<tbody><tr>
+			<td class="layerPopupHeading" align="left" id="divHeader"></td>
+			<td align="right"><a href="javascript:;" onclick="fnhide('addWidgetsDiv');$('stufftitle_id').value='';"><img src="themes/images/close.gif" border="0" align="absmiddle"></a></td>
+		</tr>
+		</tbody></table>
+		<table border="0" cellspacing="0" cellpadding="5" width="95%" align="center">
+		<tbody><tr>
+			<td class="small">
+						<table border="0" cellspacing="0" cellpadding="3" width="100%" align="center" bgcolor="white">
+			<tbody><tr id="StuffTitleId" style="display:block;">
+				<td class="dvtCellLabel" width="110" align="right">
+					Window Title
+					<font color="red">*</font>
+				</td>
+				<td class="dvtCellInfo" colspan="2" width="300">
+					<input type="text" name="stufftitle" id="stufftitle_id" class="detailedViewTextBox" onfocus="this.className='detailedViewTextBoxOn'" onblur="this.className='detailedViewTextBox'" style="width:57%">
+				</td>
+			</tr>
+						<tr id="showrow">
+				<td class="dvtCellLabel" width="110" align="right">Show</td>
+				<td class="dvtCellInfo" width="300" colspan="2">
+					<select name="maxentries" id="maxentryid" class="detailedViewTextBox" onfocus="this.className='detailedViewTextBoxOn'" onblur="this.className='detailedViewTextBox'" style="width:60%">
+												<option value="1">1</option>
+												<option value="2">2</option>
+												<option value="3">3</option>
+												<option value="4">4</option>
+												<option value="5">5</option>
+												<option value="6">6</option>
+												<option value="7">7</option>
+												<option value="8">8</option>
+												<option value="9">9</option>
+												<option value="10">10</option>
+												<option value="11">11</option>
+												<option value="12">12</option>
+											</select>&nbsp;&nbsp;item(s)
+				</td>
+			</tr>
+			<tr id="moduleNameRow" style="display:block">
+				<td class="dvtCellLabel" width="110" align="right">Module</td>
+				<td width="300" class="dvtCellInfo" colspan="2">
+					<select name="selmodule" id="selmodule_id" onchange="setFilter(this)" class="detailedViewTextBox" onfocus="this.className='detailedViewTextBoxOn'" onblur="this.className='detailedViewTextBox'" style="width:60%">
+																				<option value="Accounts">Organizations</option>
+																				<option value="Assets">Assets</option>
+																				<option value="Calendar">Calendar</option>
+																				<option value="Campaigns">Campaigns</option>
+																				<option value="Contacts">Contacts</option>
+																				<option value="Documents">Documents</option>
+																				<option value="Faq">FAQ</option>
+																				<option value="HelpDesk">Trouble Tickets</option>
+																				<option value="Invoice">Invoice</option>
+																				<option value="Leads">Leads</option>
+																				<option value="ModComments">Comments</option>
+																				<option value="PBXManager">PBX Manager</option>
+																				<option value="Potentials">Opportunities</option>
+																				<option value="PriceBooks">Price Books</option>
+																				<option value="Products">Products</option>
+																				<option value="Project">Projects</option>
+																				<option value="ProjectMilestone">Project Milestones</option>
+																				<option value="ProjectTask">Project Tasks</option>
+																				<option value="PurchaseOrder">Purchase Order</option>
+																				<option value="Quotes">Quotes</option>
+																				<option value="SMSNotifier">SMSNotifier</option>
+																				<option value="SalesOrder">Sales Order</option>
+																				<option value="ServiceContracts">Service Contracts</option>
+																				<option value="Services">Services</option>
+																				<option value="Vendors">Vendors</option>
+											</select>
+					<input type="hidden" name="fldname">
+				</td>
+			</tr>
+			<tr id="moduleFilterRow" style="display:block">
+				<td class="dvtCellLabel" align="right" width="110">Filter By</td>
+				<td id="selModFilter_id" colspan="2" class="dvtCellInfo" width="300">
+				</td>
+			</tr>
+			<tr id="modulePrimeRow" style="display:block">
+				<td class="dvtCellLabel" width="110" align="right" valign="top">Fields To Show <br>(select any two)</td>
+				<td id="selModPrime_id" colspan="2" class="dvtCellInfo" width="300">
+				</td>
+			</tr>
+			<tr id="rssRow" style="display:none">
+				<td class="dvtCellLabel" width="110" align="right">RSS URL<font color="red">*</font></td>
+				<td width="300" colspan="2" class="dvtCellInfo"><input type="text" name="txtRss" id="txtRss_id" class="detailedViewTextBox" onfocus="this.className='detailedViewTextBoxOn'" onblur="this.className='detailedViewTextBox'" style="width:58%"></td>
+			</tr>
+			<tr id="dashNameRow" style="display:none">
+				<td class="dvtCellLabel" width="110" align="right">DashBoard Name</td>
+				<td id="selDashName" class="dvtCellInfo" colspan="2" width="300"></td>
+			</tr>
+			<tr id="homewidget" style="display:none">
+				<td id="home" class="dvtCellInfo" colspan="2" width="300"></td>
+			</tr>
+			<tr id="dashTypeRow" style="display:none">
+				<td class="dvtCellLabel" align="right" width="110">DashBoard Type</td>
+				<td id="selDashType" class="dvtCellInfo" width="300" colspan="2">
+					<select name="seldashtype" id="seldashtype_id" class="detailedViewTextBox" onfocus="this.className='detailedViewTextBoxOn'" onblur="this.className='detailedViewTextBox'" style="width:60%">
+						<option value="horizontalbarchart">Horizontal Bar Chart</option>
+						<option value="verticalbarchart">Vertical Bar Chart</option>
+						<option value="piechart">Pie Chart</option>
+					</select>
+				</td>
+			</tr>
+			<tr id="reportNameRow" style="display:none">
+				<td class="dvtCellLabel" width="110" align="right">Report Name</td>
+				<td id="selReportName" class="dvtCellInfo" colspan="2" width="300"></td>
+			</tr>
+			<tr id="reportTypeRow" style="display:none">
+				<td class="dvtCellLabel" align="right" width="110">Report Type</td>
+				<td id="selReportType" class="dvtCellInfo" width="300" colspan="2">
+					<select name="selreporttype" id="selreportcharttype_id" class="detailedViewTextBox" onfocus="this.className='detailedViewTextBoxOn'" onblur="this.className='detailedViewTextBox'" style="width:60%">
+						<option value="horizontalbarchart">Horizontal Bar Chart</option>
+						<option value="verticalbarchart">Vertical Bar Chart</option>
+						<option value="piechart">Pie Chart</option>
+					</select>
+				</td>
+			</tr>
+		</tbody></table>
+						</td>
+		</tr>
+		</tbody></table>
+
+		<table border="0" cellspacing="0" cellpadding="5" width="95%" align="center">
+			<tbody><tr>
+				<td align="right">
+					<input type="button" name="save" value=" &nbsp;Save&nbsp; " id="savebtn" class="crmbutton small save" onclick="frmValidate()"></td>
+				<td align="left"><input type="button" name="cancel" value="Cancel" class="crmbutton small cancel" onclick="fnhide('addWidgetsDiv');$('stufftitle_id').value='';">
+				</td>
+			</tr>
+		</tbody></table>
+	</div>
+</form>
+
+<div id="seqSettings" style="background-color:#E0ECFF;z-index:6000000;display:none;">
+</div>
+
+
+<div id="changeLayoutDiv" class="layerPopup" style="z-index:2000; display:none;">
+	<table>
+	<tbody><tr class="layerHeadingULine">
+		<td class="big">
+			Change layout
+		</td>
+		<td>
+			<img onclick="hideOptions('changeLayoutDiv');" src="themes/images/close.gif" border="0" align="right" style="cursor: pointer;">
+		</td>
+	</tr>
+	<tr id="numberOfColumns">
+		<td class="dvtCellLabel" align="right">
+			Number of columns
+		</td>
+		<td class="dvtCellLabel">
+			<select id="layoutSelect" class="small">
+				<option value="2">
+					Two Columns
+				</option>
+				<option value="3">
+					Three Columns
+				</option>
+				<option value="4">
+					Four Columns
+				</option>
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<td align="right">
+			<input type="button" name="save" value=" &nbsp;Save&nbsp; " id="savebtn" class="crmbutton small save" onclick="saveLayout();">
+		</td>
+		<td align="left">
+			<input type="button" name="cancel" value="Cancel" class="crmbutton small cancel" onclick="hideOptions('changeLayoutDiv');">
+		</td>
+	</tr>
+
+	</tbody></table>
+</div><div id="vtbusy_homeinfo" style="display:none;">
+	<img src="themes/images/vtbusy.gif" border="0">
+</div>
+
+<table width="97%" class="small showPanelBg" cellpadding="0" cellspacing="0" border="0" align="center" valign="top">
+<tbody><tr>
+	<td width="100%" align="center" valign="top" height="350">
+		<div id="MainMatrix" class="show_tab topMarginHomepage" style="padding:0px;width:100%"><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_14" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_14" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;My Recent FAQs</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_14" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(14)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(14,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(14)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_14" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_14" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_14" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_14" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_14')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_14')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_14" value="Default/">
+	<input type="hidden" id="more_14" value="Faq">
+	<div class="componentName">No Data Found</div><table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Question</b></td>
+			<td align="left"><b>Product Name</b></td>
+		</tr>
+			
+		</tbody></table>
+
+<input id="search_qry_14" name="search_qry_14" type="hidden" value="&amp;query=true&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_faq:status:faqstatus:Faq_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Obsolete&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(14);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=Faq&amp;action=index&amp;query=true&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_faq:status:faqstatus:Faq_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Obsolete&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance" id="a_14" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_14','My Recent FAQs','Default');};
+	positionDivInAccord('stuff_14','My Recent FAQs','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_13" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_13" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Pending Activities</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_13" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(13)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(13,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(13)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_13" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_13" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_13" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_13" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_13')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_13')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_13" value="Default/">
+	<input type="hidden" id="more_13" value="Calendar">
+	<table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+		</tr>
+				<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <div class="componentName">No Data Found</div></td>
+				</tr>
+				</tbody></table>
+
+<input id="search_qry_13" name="search_qry_13" type="hidden" value="&amp;action=ListView&amp;from_homepage=pending_activities">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(13);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=Calendar&amp;action=index&amp;action=ListView&amp;from_homepage=pending_activities" id="a_13" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_13','Pending Activities','Default');};
+	positionDivInAccord('stuff_13','Pending Activities','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_12" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_12" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Top Purchase Orders</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_12" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(12)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(12,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(12)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_12" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_12" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_12" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_12" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_12')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_12')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_12" value="Default/">
+	<input type="hidden" id="more_12" value="PurchaseOrder">
+	<div class="componentName">No Data Found</div><table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Subject</b></td>
+			<td align="left"><b>Vendor Name</b></td>
+		</tr>
+			
+		</tbody></table>
+
+<input id="search_qry_12" name="search_qry_12" type="hidden" value="&amp;query=true&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_purchaseorder:duedate:duedate:PurchaseOrder_Due_Date:D&quot;,&quot;comparator&quot;:&quot;h&quot;,&quot;value&quot;:&quot;2026-05-05&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:PurchaseOrder_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(12);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=PurchaseOrder&amp;action=index&amp;query=true&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_purchaseorder:duedate:duedate:PurchaseOrder_Due_Date:D&quot;,&quot;comparator&quot;:&quot;h&quot;,&quot;value&quot;:&quot;2026-05-05&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:PurchaseOrder_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance" id="a_12" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_12','Top Purchase Orders','Default');};
+	positionDivInAccord('stuff_12','Top Purchase Orders','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_11" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_11" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;My New Leads</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_11" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(11)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(11,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(11)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_11" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_11" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_11" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_11" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_11')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_11')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_11" value="Default/">
+	<input type="hidden" id="more_11" value="Leads">
+	<div class="componentName">No Data Found</div><table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Lead Name</b></td>
+			<td align="left"><b>Company</b></td>
+		</tr>
+			
+		</tbody></table>
+
+<input id="search_qry_11" name="search_qry_11" type="hidden" value="&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_leaddetails:leadstatus:leadstatus:Leads_Lead_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Lost Lead&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_leaddetails:leadstatus:leadstatus:Leads_Lead_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Junk Lead&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:Leads_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:createdtime:createdtime:Leads_Created_Time:DT&quot;,&quot;comparator&quot;:&quot;h&quot;,&quot;value&quot;:&quot;2026-05-05 00:00:00&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance&amp;query=true">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(11);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=Leads&amp;action=index&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_leaddetails:leadstatus:leadstatus:Leads_Lead_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Lost Lead&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_leaddetails:leadstatus:leadstatus:Leads_Lead_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Junk Lead&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:Leads_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:createdtime:createdtime:Leads_Created_Time:DT&quot;,&quot;comparator&quot;:&quot;h&quot;,&quot;value&quot;:&quot;2026-05-05 00:00:00&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance&amp;query=true" id="a_11" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_11','My New Leads','Default');};
+	positionDivInAccord('stuff_11','My New Leads','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_10" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_10" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Top Invoices</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_10" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(10)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(10,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(10)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_10" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_10" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_10" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_10" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_10')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_10')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_10" value="Default/">
+	<input type="hidden" id="more_10" value="Invoice">
+	<div class="componentName">No Data Found</div><table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Subject</b></td>
+			<td align="left"><b>Sales Order</b></td>
+		</tr>
+			
+		</tbody></table>
+
+<input id="search_qry_10" name="search_qry_10" type="hidden" value="&amp;query=true&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_invoice:invoicestatus:invoicestatus:Invoice_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Paid&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:Invoice_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(10);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=Invoice&amp;action=index&amp;query=true&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_invoice:invoicestatus:invoicestatus:Invoice_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Paid&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:Invoice_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance" id="a_10" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_10','Top Invoices','Default');};
+	positionDivInAccord('stuff_10','Top Invoices','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_9" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_9" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Top Sales Orders</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_9" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(9)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(9,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(9)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_9" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_9" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_9" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_9" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_9')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_9')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_9" value="Default/">
+	<input type="hidden" id="more_9" value="">
+	<div class="componentName">No Data Found</div><table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+		</tr>
+			
+		</tbody></table>
+
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(9);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="#" id="a_9" style="display: none;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_9','Top Sales Orders','Default');};
+	positionDivInAccord('stuff_9','Top Sales Orders','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_8" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_8" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;My Group Allocation</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_8" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(8)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(8,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(8)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_8" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_8" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_8" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_8" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_8')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_8')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_8" value="Default/">
+	<input type="hidden" id="more_8" value="">
+	<div class="componentName">No Data Found</div><table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+		</tr>
+			
+		</tbody></table>
+
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(8);">
+				Scroll
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_8','My Group Allocation','Default');};
+	positionDivInAccord('stuff_8','My Group Allocation','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_7" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_7" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Upcoming Activities</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_7" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(7)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(7,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(7)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_7" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_7" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_7" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_7" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_7')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_7')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_7" value="Default/">
+	<input type="hidden" id="more_7" value="Calendar">
+	<table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+		</tr>
+				<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <div class="componentName">No Data Found</div></td>
+				</tr>
+				</tbody></table>
+
+<input id="search_qry_7" name="search_qry_7" type="hidden" value="&amp;action=ListView&amp;from_homepage=upcoming_activities">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(7);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=Calendar&amp;action=index&amp;action=ListView&amp;from_homepage=upcoming_activities" id="a_7" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_7','Upcoming Activities','Default');};
+	positionDivInAccord('stuff_7','Upcoming Activities','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_6" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_6" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Top Trouble Tickets</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_6" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(6)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(6,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(6)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_6" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_6" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_6" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_6" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_6')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_6')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_6" value="Default/">
+	<input type="hidden" id="more_6" value="HelpDesk">
+	<table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Subject : </b></td>
+			<td align="left"><b>Related To</b></td>
+		</tr>
+				<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=HelpDesk&amp;record=429">Laptop issue</a></td>
+					<td align="left"> </td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=HelpDesk&amp;record=428">Laptop issue</a></td>
+					<td align="left"> </td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=HelpDesk&amp;record=418">Laptop issue</a></td>
+					<td align="left"> </td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=HelpDesk&amp;record=417">Laptop issue</a></td>
+					<td align="left"> </td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=HelpDesk&amp;record=405">Laptop issue</a></td>
+					<td align="left"> </td>
+				</tr>
+				</tbody></table>
+
+<input id="search_qry_6" name="search_qry_6" type="hidden" value="&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_troubletickets:status:ticketstatus:HelpDesk_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Closed&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:HelpDesk_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance&amp;query=true">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(6);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=HelpDesk&amp;action=index&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_troubletickets:status:ticketstatus:HelpDesk_Status:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Closed&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:HelpDesk_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance&amp;query=true" id="a_6" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_6','Top Trouble Tickets','Default');};
+	positionDivInAccord('stuff_6','Top Trouble Tickets','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_5" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_5" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Key Metrics</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_5" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<img src="themes/images/windowSettings-off.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+
+				<a style="cursor:pointer;" onclick="loadStuff(5,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(5)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_5" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_5" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_5" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_5" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_5')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_5')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_5" value="Default/">
+	<input type="hidden" id="more_5" value="">
+	<table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Metrics</b></td>
+			<td align="left"><b>Module</b></td>
+			<td align="left"><b>Count</b></td>
+		</tr>
+				<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information ">
+					</td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Accounts&amp;viewname=5">Prospect Accounts</a> <font style="color:#6E6E6E;">( Administrator)</font></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Accounts&amp;viewname=5">Organizations</a></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Accounts&amp;viewname=5">0</a></td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information ">
+					</td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=HelpDesk&amp;viewname=14">Open Tickets</a> <font style="color:#6E6E6E;">( Administrator)</font></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=HelpDesk&amp;viewname=14">Trouble Tickets</a></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=HelpDesk&amp;viewname=14">51</a></td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information ">
+					</td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Leads&amp;viewname=2">Hot Leads</a> <font style="color:#6E6E6E;">( Administrator)</font></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Leads&amp;viewname=2">Leads</a></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Leads&amp;viewname=2">0</a></td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information ">
+					</td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Potentials&amp;viewname=11">Potentials Won</a> <font style="color:#6E6E6E;">( Administrator)</font></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Potentials&amp;viewname=11">Opportunities</a></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Potentials&amp;viewname=11">0</a></td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information ">
+					</td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Quotes&amp;viewname=17">Open Quotes</a> <font style="color:#6E6E6E;">( Administrator)</font></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Quotes&amp;viewname=17">Quotes</a></td>
+					<td align="left"> <a href="index.php?action=ListView&amp;module=Quotes&amp;viewname=17">0</a></td>
+				</tr>
+				</tbody></table>
+
+<input id="search_qry_5" name="search_qry_5" type="hidden" value="">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(5);">
+				Scroll
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_5','Key Metrics','Default');};
+	positionDivInAccord('stuff_5','Key Metrics','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_4" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_4" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Top Quotes</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_4" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(4)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(4,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(4)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_4" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_4" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_4" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_4" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_4')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_4')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_4" value="Default/">
+	<input type="hidden" id="more_4" value="Quotes">
+	<div class="componentName">No Data Found</div><table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Subject</b></td>
+			<td align="left"><b>Opportunity Name</b></td>
+		</tr>
+			
+		</tbody></table>
+
+<input id="search_qry_4" name="search_qry_4" type="hidden" value="&amp;query=true&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:quotestage:quotestage:Quotes_Quote_Stage:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Accepted&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:quotestage:quotestage:Quotes_Quote_Stage:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Rejected&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:quotestage:quotestage:Quotes_Quote_Stage:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Accepted&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:quotestage:quotestage:Quotes_Quote_Stage:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Rejected&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:validtill:validtill:Quotes_Valid_Till:D&quot;,&quot;comparator&quot;:&quot;h&quot;,&quot;value&quot;:&quot;2026-05-05&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:Quotes_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(4);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=Quotes&amp;action=index&amp;query=true&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:quotestage:quotestage:Quotes_Quote_Stage:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Accepted&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:quotestage:quotestage:Quotes_Quote_Stage:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Rejected&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:quotestage:quotestage:Quotes_Quote_Stage:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Accepted&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:quotestage:quotestage:Quotes_Quote_Stage:V&quot;,&quot;comparator&quot;:&quot;n&quot;,&quot;value&quot;:&quot;Rejected&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_quotes:validtill:validtill:Quotes_Valid_Till:D&quot;,&quot;comparator&quot;:&quot;h&quot;,&quot;value&quot;:&quot;2026-05-05&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:Quotes_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance" id="a_4" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_4','Top Quotes','Default');};
+	positionDivInAccord('stuff_4','Top Quotes','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_3" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_3" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Top Opportunities</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_3" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(3)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(3,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(3)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_3" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_3" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_3" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_3" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_3')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_3')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_3" value="Default/">
+	<input type="hidden" id="more_3" value="Potentials">
+	<div class="componentName">No Data Found</div><table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Opportunity</b></td>
+			<td align="left"><b>Amount($)</b></td>
+		</tr>
+			
+		</tbody></table>
+
+<input id="search_qry_3" name="search_qry_3" type="hidden" value="&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_potential:sales_stage:sales_stage:Potentials_Sales_Stage:V&quot;,&quot;comparator&quot;:&quot;k&quot;,&quot;value&quot;:&quot;closed&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_potential:amount:amount:Potentials_Amount:N&quot;,&quot;comparator&quot;:&quot;g&quot;,&quot;value&quot;:&quot;0&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:Leads_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance&amp;query=true">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(3);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=Potentials&amp;action=index&amp;advft_criteria=[{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_potential:sales_stage:sales_stage:Potentials_Sales_Stage:V&quot;,&quot;comparator&quot;:&quot;k&quot;,&quot;value&quot;:&quot;closed&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_potential:amount:amount:Potentials_Amount:N&quot;,&quot;comparator&quot;:&quot;g&quot;,&quot;value&quot;:&quot;0&quot;,&quot;columncondition&quot;:&quot;and&quot;},{&quot;groupid&quot;:1,&quot;columnname&quot;:&quot;vtiger_crmentity:smownerid:assigned_user_id:Leads_Assigned_To:V&quot;,&quot;comparator&quot;:&quot;e&quot;,&quot;value&quot;:&quot; Administrator&quot;,&quot;columncondition&quot;:null}]&amp;advft_criteria_groups={&quot;1&quot;:{&quot;groupcondition&quot;:null}}&amp;searchtype=advance&amp;query=true" id="a_3" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_3','Top Opportunities','Default');};
+	positionDivInAccord('stuff_3','Top Opportunities','Default');
+</script><script>
+														</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_2" class="MatrixLayer twoColumnWidget" style="float: left; overflow: hidden auto; width: 48.6%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_2" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Home Page Dashboard</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_2" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<img src="themes/images/windowSettings-off.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+
+				<a style="cursor:pointer;" onclick="fetch_homeDB(2);">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(2)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_2" class="show_tab winmarkDashboarddef">
+			<td colspan="2">
+				<div id="stuffcont_2" style="overflow: hidden auto; width: 100%; height: 100%;">
+<img src="cache/images/vert_" border="0" usemap="#cache/images/vert_">
+<map name="cache/images/vert_">
+	<area shape="rect" coords="65,34,109,123" href="index.php?module=Accounts&amp;action=ListView&amp;from_homepagedb=true&amp;type=dbrd&amp;query=true&amp;owner= Administrator&amp;viewname=4" alt="Organizations=%d" title="Organizations=%d">
+	<area shape="rect" coords="168,105,211,123" href="index.php?module=Potentials&amp;action=ListView&amp;from_homepagedb=true&amp;type=dbrd&amp;query=true&amp;owner= Administrator&amp;viewname=10" alt="Opportunities=%d" title="Opportunities=%d">
+	<area shape="rect" coords="271,102,314,123" href="index.php?module=Contacts&amp;action=ListView&amp;from_homepagedb=true&amp;type=dbrd&amp;query=true&amp;owner= Administrator&amp;viewname=7" alt="Contacts=%d" title="Contacts=%d">
+	<area shape="rect" coords="374,98,417,123" href="index.php?module=HelpDesk&amp;action=ListView&amp;from_homepagedb=true&amp;type=dbrd&amp;query=true&amp;owner= Administrator&amp;viewname=13" alt="Trouble Tickets=%d" title="Trouble Tickets=%d">
+	<area shape="rect" coords="476,121,520,123" href="index.php?module=Calendar&amp;action=ListView&amp;from_homepagedb=true&amp;type=dbrd&amp;query=true&amp;owner= Administrator&amp;viewname=19" alt="Calendar=%d" title="Calendar=%d">
+</map></div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(2);">
+				Scroll
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_2','Home Page Dashboard','Default');};
+	positionDivInAccord('stuff_2','Home Page Dashboard','Default');
+</script><script>
+																fetch_homeDB(2);
+									</script><script type="text/javascript">var vtdashboard_defaultDashbaordWidgetTitle = 'Home Page Dashboard';</script><div id="stuff_1" class="MatrixLayer " style="float: left; overflow: hidden auto; width: 24%; position: relative;">
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="headerrow_1" class="headerrow">
+			<td align="left" class="homePageMatrixHdr" style="height:30px;" nowrap="" width="60%"><b>&nbsp;Top Organizations</b></td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="5%">
+				<span id="refresh_1" style="position:relative;"></span>
+			</td>
+			<td align="right" class="homePageMatrixHdr" style="height:30px;" width="35%" nowrap="">
+
+				<a id="editlink" style="cursor:pointer;" onclick="showEditrow(1)">
+					<img src="themes/images/windowSettings.gif" border="0" alt="Edit" title="Edit [Alt+E]" hspace="2" align="absmiddle">
+				</a>	
+
+				<a style="cursor:pointer;" onclick="loadStuff(1,'Default');">
+					<img src="themes/images/windowRefresh.gif" border="0" alt="Refresh" title="Refresh" hspace="2" align="absmiddle">
+				</a>
+
+				<a style="cursor:pointer;" onclick="HideDefault(1)"><img src="themes/images/windowMinMax.gif" border="0" alt="Hide" title="Hide" hspace="5" align="absmiddle"></a>
+
+				<img src="themes/images/windowClose-off.gif" border="0" alt="Close" title="Close" hspace="5" align="absmiddle">
+			</td>
+		</tr>
+	</tbody></table>
+    
+	<table width="100%" cellpadding="0" cellspacing="0" class="small" style="padding-right:0px;padding-left:0px;padding-top:0px;">
+		<tbody><tr id="maincont_row_1" class="show_tab winmarkModulesdef">
+			<td colspan="2">
+				<div id="stuffcont_1" style="height:260px; overflow-y: auto; overflow-x:hidden;width:100%;height:100%;">
+<div class="hide_tab" id="editRowmodrss_1" style="position:absolute; top:0px;left:0px;">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0" class="small" valign="top">
+	<tbody><tr>
+		<td align="left" class="homePageMatrixHdr" style="height:28px;" nowrap="" width="40%">
+			Show&nbsp;
+			<select id="maxentries_1" name="maxid" class="small" style="width:40px;">
+					<option value="1">
+					1
+				</option>
+					<option value="2">
+					2
+				</option>
+					<option value="3">
+					3
+				</option>
+					<option value="4">
+					4
+				</option>
+					<option value="5" selected="">
+					5
+				</option>
+					<option value="6">
+					6
+				</option>
+					<option value="7">
+					7
+				</option>
+					<option value="8">
+					8
+				</option>
+					<option value="9">
+					9
+				</option>
+					<option value="10">
+					10
+				</option>
+					<option value="11">
+					11
+				</option>
+					<option value="12">
+					12
+				</option>
+				</select>&nbsp;item(s)
+		</td>
+		<td align="right" class="homePageMatrixHdr" nowrap="" style="height:28px;" width="60%">
+			<input type="button" title="Save [Alt+S]" accesskey="S" value="  Save  " name="save" class="crmbutton small save" onclick="saveEntries('maxentries_1')">
+			<input type="button" title="Cancel [Alt+X]" accesskey="X" value="  Cancel  " name="cancel" class="crmbutton small cancel" onclick="cancelEntries('editRowmodrss_1')">
+		</td>
+	</tr>
+	</tbody></table>
+</div>
+<input type="hidden" id="test_1" value="Default/">
+	<input type="hidden" id="more_1" value="Accounts">
+	<table border="0" cellspacing="0" cellpadding="2" width="100%">
+	<tbody><tr>
+		<td width="5%">&nbsp;</td>
+			<td align="left"><b>Organization Name</b></td>
+			<td align="left"><b>Total Amount($)</b></td>
+			<td align="left"><b>Opportunities</b></td>
+		</tr>
+				<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=Accounts&amp;record=430">Tekpyramid833</a></td>
+					<td align="left"> 0</td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=Accounts&amp;record=285">Tekpyramid238</a></td>
+					<td align="left"> 0</td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=Accounts&amp;record=294">Tekpyramid613</a></td>
+					<td align="left"> 0</td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=Accounts&amp;record=299">Tekpyramid543</a></td>
+					<td align="left"> 0</td>
+				</tr>
+			<tr>
+		<td>
+						<img src="themes/images/bookMark.gif" align="absmiddle" border="0" alt="More Information" title="More Information">
+					</td>
+					<td align="left"> <a href="index.php?action=DetailView&amp;module=Accounts&amp;record=305">Tekpyramid497</a></td>
+					<td align="left"> 0</td>
+				</tr>
+				</tbody></table>
+
+<input id="search_qry_1" name="search_qry_1" type="hidden" value="">
+</div>
+			</td>
+		</tr>
+	</tbody></table>
+	
+	<table width="100%" cellpadding="0" cellspacing="0" class="small scrollLink">
+	<tbody><tr>
+		<td align="left">
+			<a href="javascript:;" onclick="addScrollBar(1);">
+				Scroll
+			</a>
+		</td>
+		<td align="right">
+			<a href="index.php?module=Accounts&amp;action=index" id="a_1" style="display: block;">
+				More
+			</a>
+		</td>
+	</tr>	
+	</tbody></table>
+</div><script language="javascript">
+		window.onresize = function(){positionDivInAccord('stuff_1','Top Organizations','Default');};
+	positionDivInAccord('stuff_1','Top Organizations','Default');
+</script><script>
+														</script></div>
+	</td>
+</tr>
+</tbody></table>
+
+<script>
+var Vt_homePageWidgetInfoList = [
+							{
+				'widgetId':1,
+				'widgetType':'Default'
+			}
+			,											{
+				'widgetId':3,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':4,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':5,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':6,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':7,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':8,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':9,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':10,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':11,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':12,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':13,
+				'widgetType':'Default'
+			}
+			,								{
+				'widgetId':14,
+				'widgetType':'Default'
+			}
+							];
+loadAllWidgets(Vt_homePageWidgetInfoList, 12);
+
+initHomePage();
+
+/**
+ * this function is used to display the add window for different dashboard widgets
+ */
+function fnAddWindow(obj,CurrObj){
+	var tagName = document.getElementById(CurrObj);
+	var left_Side = findPosX(obj);
+	var top_Side = findPosY(obj);
+	tagName.style.left= left_Side + 2 + 'px';
+	tagName.style.top= top_Side + 22 + 'px';
+	tagName.style.display = 'block';
+	document.getElementById("addmodule").href="javascript:chooseType('Module');fnRemoveWindow();setFilter($('selmodule_id'))";
+	document.getElementById("addNotebook").href="javascript:chooseType('Notebook');fnRemoveWindow();show('addWidgetsDiv');placeAtCenter($('addWidgetsDiv'));";
+    document.getElementById("defaultwidget").href="javascript:chooseType('defaultwidget');fnRemoveWindow();";
+	//document.getElementById("addURL").href="javascript:chooseType('URL');fnRemoveWindow();show('addWidgetsDiv');placeAtCenter($('addWidgetsDiv'));";
+
+	document.getElementById("addrss").href="javascript:chooseType('RSS');fnRemoveWindow();show('addWidgetsDiv');placeAtCenter($('addWidgetsDiv'));";
+	document.getElementById("adddash").href="javascript:chooseType('DashBoard');fnRemoveWindow()";
+    document.getElementById("addReportCharts").href="javascript:chooseType('ReportCharts');fnRemoveWindow()";
+
+}
+
+</script>
+
+
+<!-- stopscrmprint --><style>
+		.bggray
+		{
+			background-color: #dfdfdf;
+		}
+	.bgwhite
+	{
+		background-color: #FFFFFF;
+	}
+	.copy
+	{
+		font-size:9px;
+		font-family: Verdana, Arial, Helvetica, Sans-serif;
+	}
+	</style>
+		<script language="javascript">
+		function LogOut(e)
+		{
+			var nav4 = window.Event ? true : false;
+			var iX,iY;
+			if (nav4)
+			{
+				iX = e.pageX;
+				iY = e.pageY;
+			}
+			else
+			{
+				iX = event.clientX + document.body.scrollLeft;
+				iY = event.clientY + document.body.scrollTop;
+
+			}
+			if (iX <= 30 && iY < 0 )
+			{
+				w=window.open("index.php?action=Logout&module=Users");
+				w.close();
+			}
+		}
+	//window.onunload=LogOut
+	</script>
+		<script language="JavaScript" type="text/javascript" src="include/js/popup.js"></script><br><br><br><table border="0" cellspacing="0" cellpadding="5" width="100%" class="settingsSelectedUI"><tbody><tr><td class="small" align="left"><span style="color: rgb(153, 153, 153);">Powered by vtiger CRM <span id="_vtiger_product_version_">5.4.0</span></span></td><td class="small" align="right"><span>© 2004-2026 <a href="http://www.vtiger.com" target="_blank">vtiger.com</a> | <a href="javascript:mypopup()">Read License</a> | <a href="http://www.vtiger.com/products/crm/privacy_policy.html" target="_blank">Privacy Policy</a></span> </td></tr></tbody></table>		<script type="text/javascript">
+			var userDateFormat = "yyyy-mm-dd";
+			var default_charset = "UTF-8";
+			var userCurrencySeparator = ",";
+			var userDecimalSeparator = ".";
+		</script>
+<script type="text/javascript">if(typeof(ActivityReminderCallback) != 'undefined') ActivityReminderCallback();</script><!--end body panes-->
+
+
+
+
+
+</body></html>

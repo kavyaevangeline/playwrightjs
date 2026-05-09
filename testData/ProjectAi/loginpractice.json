@@ -1,0 +1,30 @@
+[
+  {
+    "testCaseId": "LP001",
+    "description": "Valid login with student credentials",
+    "username": "student",
+    "password": "Password123",
+    "expectedResult": "success"
+  },
+  {
+    "testCaseId": "LP002",
+    "description": "Invalid login with wrong password",
+    "username": "student",
+    "password": "WrongPassword",
+    "expectedResult": "failure"
+  },
+  {
+    "testCaseId": "LP003",
+    "description": "Invalid login with wrong username",
+    "username": "invalidUser",
+    "password": "Password123",
+    "expectedResult": "failure"
+  },
+  {
+    "testCaseId": "LP004",
+    "description": "Invalid login with blank credentials",
+    "username": "",
+    "password": "",
+    "expectedResult": "failure"
+  }
+]

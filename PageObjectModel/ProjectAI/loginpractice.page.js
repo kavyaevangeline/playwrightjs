@@ -1,0 +1,51 @@
+import { BasePage } from './BasePage.page.js';
+
+export class LoginPracticePage extends BasePage {
+  constructor(page) {
+    super(page);
+    this.BASE_URL = 'http://localhost:8888/';
+    this.usernameInput = 'input[name="user_name"]';
+    this.passwordInput = 'input[name="user_password"]';
+    this.loginButton = '#submitButton';
+    this.loginForm = 'form[name="DetailView"]';
+    this.errorMessage = 'text=/Invalid|Error|Failed|incorrect/i';
+  }
+
+  async navigateToLogin() {
+    await this.goto(this.BASE_URL);
+  }
+
+  async enterUsername(username) {
+    await this.fill(this.usernameInput, username);
+  }
+
+  async enterPassword(password) {
+    await this.fill(this.passwordInput, password);
+  }
+
+  async clickLoginButton() {
+    await this.click(this.loginButton);
+  }
+
+  async login(username, password) {
+    await this.navigateToLogin();
+    if (username !== undefined) {
+      await this.enterUsername(username);
+    }
+    if (password !== undefined) {
+      await this.enterPassword(password);
+    }
+    await this.clickLoginButton();
+    await this.page.waitForTimeout(1500);
+  }
+
+  async isLoginPageVisible() {
+    return await this.isVisible(this.loginForm);
+  }
+
+  async isErrorMessageVisible() {
+    return await this.isVisible(this.errorMessage);
+  }
+}
+
+export default LoginPracticePage;

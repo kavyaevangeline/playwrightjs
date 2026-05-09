@@ -1,0 +1,51 @@
+[
+  {
+    "testCaseId": "TC_EVENT_001",
+    "type": "event",
+    "subject": "Team Meeting",
+    "description": "Quarterly planning meeting",
+    "status": "Planned",
+    "dateStart": "2026-05-05",
+    "dateEnd": "2026-05-05",
+    "startTime": "10:00 AM",
+    "endTime": "11:00 AM"
+  },
+  {
+    "testCaseId": "TC_EVENT_002",
+    "type": "event",
+    "subject": "Client Presentation",
+    "description": "Present new features to client",
+    "status": "Held",
+    "dateStart": "2026-05-06",
+    "dateEnd": "2026-05-06",
+    "startTime": "02:00 PM",
+    "endTime": "03:00 PM"
+  },
+  {
+    "testCaseId": "TC_TODO_001",
+    "type": "todo",
+    "subject": "Complete project documentation",
+    "description": "Write comprehensive documentation",
+    "status": "In Progress",
+    "dateStart": "2026-05-05",
+    "dateEnd": "2026-05-10"
+  },
+  {
+    "testCaseId": "TC_TODO_002",
+    "type": "todo",
+    "subject": "Review code changes",
+    "description": "Review pull requests from team",
+    "status": "Not Started",
+    "dateStart": "2026-05-05",
+    "dateEnd": "2026-05-07"
+  },
+  {
+    "testCaseId": "TC_TODO_003",
+    "type": "todo",
+    "subject": "Update calendar events",
+    "description": "Sync calendar with updated meetings",
+    "status": "Completed",
+    "dateStart": "2026-05-01",
+    "dateEnd": "2026-05-05"
+  }
+]

@@ -1,0 +1,32 @@
+[
+    {
+        "testCaseId": "TC_LOGIN_001",
+        "username": "admin",
+        "password": "admin",
+        "expectedResult": "success"
+    },
+    {
+        "testCaseId": "TC_LOGIN_002",
+        "username": "admin",
+        "password": "wrongpass",
+        "expectedResult": "failure"
+    },
+    {
+        "testCaseId": "TC_LOGIN_003",
+        "username": "invaliduser",
+        "password": "admin",
+        "expectedResult": "failure"
+    },
+    {
+        "testCaseId": "TC_LOGIN_004",
+        "username": "",
+        "password": "admin",
+        "expectedResult": "failure"
+    },
+    {
+        "testCaseId": "TC_LOGIN_005",
+        "username": "admin",
+        "password": "",
+        "expectedResult": "failure"
+    }
+]
